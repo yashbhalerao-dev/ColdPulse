@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets (never commit)
+.env
+.env.*
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Dataset files are downloaded reproducibly by scripts/download_dataset.py
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Logs and local artefacts
+logs/*
+!logs/.gitkeep
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "_comment": "Audit parameters for v0.1. Everything here is an audit setting, NOT a modelling decision. Thresholds are EXPERIMENTAL and exploratory only; none is claimed to be a safe or regulatory limit.",
+  "nominal_sampling_s": 5,
+  "gap_threshold_s": 15,
+  "segment_break_s": 60,
+  "physical_range": {
+    "temperature_c": [-40.0, 80.0],
+    "humidity_pct": [0.0, 100.0],
+    "_note": "Approximate DHT22 specified measuring range. Verify against the DHT22 datasheet. Used only to flag impossible readings."
+  },
+  "experimental_thresholds_c": [2.0, 4.0, 6.0, 8.0, 10.0],
+  "min_crossing_duration_s": 60,
+  "sources": ["raw", "preprocessed"]
+}

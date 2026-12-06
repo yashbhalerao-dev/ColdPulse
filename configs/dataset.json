@@ -1,0 +1,30 @@
+{
+  "record": {
+    "title": "Temperature and Humidity Time Series of Cold Storage Room Monitoring",
+    "zenodo_record_id": "15130001",
+    "doi": "10.5281/zenodo.15130001",
+    "url": "https://zenodo.org/records/15130001",
+    "version": "v1",
+    "licence": "CC-BY-4.0 (Creative Commons Attribution 4.0 International)",
+    "creators": [
+      "Henrichs, Elia (University of Hohenheim)",
+      "Stoll, Florian (University of Hohenheim)",
+      "Krupitzer, Christian (University of Hohenheim)"
+    ],
+    "described_by": "10.1109/ACSOS-C66519.2025.00033",
+    "source_of": "10.3390/jsan14050102",
+    "metadata_checked_on": "2026-11-21 (Zenodo page, stored copy); Zenodo lists the record as modified 2026-02-24",
+    "nominal_sampling_s_per_record": 5
+  },
+  "files": [
+    {"name": "Raw.zip", "md5": "9af88d88cd9aba6f893e5e76eff2d3dd", "extract": true},
+    {"name": "Preprocessed.zip", "md5": "952eb73cdbc03f5d6319aaf8607c98e6", "extract": true},
+    {"name": "experiment_actions.csv", "md5": "63507fe89c3ff8047baba0d279735a93", "extract": false},
+    {"name": "overview.csv", "md5": "05f16806d675999cce6614f19589c3a4", "extract": false},
+    {"name": "DataPreprocessing.ipynb", "md5": "fce07ff93432105de1072e0b11940339", "extract": false},
+    {"name": "DataPreliminaryAnalysis.ipynb", "md5": "c4774d8adacbd3ae82a6d12d34b800d1", "extract": false},
+    {"name": "temphum_logger.ino", "md5": "9e8aa963e2ce64ce45e2e10964c71660", "extract": false},
+    {"name": "Arduino_setup_sketch_v1.png", "md5": "430099c12d6393b393d0473b9afca5a4", "extract": false}
+  ],
+  "download_url_template": "https://zenodo.org/records/{record_id}/files/{name}?download=1"
+}
