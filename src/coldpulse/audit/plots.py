@@ -21,8 +21,22 @@ def _minute_series(df: pd.DataFrame, col: str, cfg: dict) -> pd.Series:
     return d.set_index("timestamp").sort_index()[col].resample("1min").median()
 
 
+def _draw_events(ax, events: pd.DataFrame) -> None:
+    """Shade 'Door opened' intervals as logged (Start Time -> End Time); mark other actions with lines."""
+    for row in events.itertuples(index=False):
+        a = str(row.action).lower()
+        if "door opened" in a:
+            ax.axvspan(row.start, row.end, color="red", alpha=0.18, lw=0)
+        elif "door closed" in a:
+            continue
+        elif "product" in a:
+            ax.axvline(row.start, color="green", alpha=0.5, lw=0.8, ls="--")
+        else:
+            ax.axvline(row.start, color="black", alpha=0.6, lw=0.8)
+
+
 def plot_timelines(data: dict[str, pd.DataFrame], cfg: dict, out_path: Path, source: str,
-                   event_times: pd.Series | None = None) -> Path:
+                   events: pd.DataFrame | None = None) -> Path:
     n = len(data)
     fig, axes = plt.subplots(n, 1, figsize=(14, max(2.2 * n, 3)), sharex=True, squeeze=False)
     for ax, (sensor, df) in zip(axes[:, 0], data.items()):
@@ -30,12 +44,11 @@ def plot_timelines(data: dict[str, pd.DataFrame], cfg: dict, out_path: Path, sou
         ax.plot(s.index, s.values, lw=0.7)
         ax.set_ylabel(f"{sensor}\n°C", fontsize=8)
         ax.grid(alpha=0.3)
-        if event_times is not None and 0 < event_times.notna().sum() <= MAX_EVENT_LINES:
-            for t in event_times.dropna():
-                ax.axvline(t, color="red", alpha=0.25, lw=0.6)
+        if events is not None and 0 < len(events) <= MAX_EVENT_LINES:
+            _draw_events(ax, events)
     title = f"Temperature per logger ({source}; 1-min medians)"
-    if event_times is not None and event_times.notna().any():
-        title += " — red lines: logged experiment actions (type not distinguished in v0.1)"
+    if events is not None and len(events):
+        title += " — red: 'Door opened' rows (as logged), green dashed: Products in/out, black: Begin/End"
     axes[0, 0].set_title(title, fontsize=10)
     fig.tight_layout()
     fig.savefig(out_path, dpi=130)

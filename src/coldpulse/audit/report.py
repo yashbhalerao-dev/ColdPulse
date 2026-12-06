@@ -35,6 +35,16 @@ def _table_section(title: str, summary: dict) -> str:
                    f"({summary.get('timestamp_unparseable_rows', 0)} unparseable rows)")
     for col, counts in summary["categorical_value_counts"].items():
         out.append(f"- Values in `{col}`: " + ", ".join(f"{k} (×{v})" for k, v in counts.items()))
+    if "events" in summary:
+        ev = summary["events"]
+        out.append(f"- Action-log span: {ev['first_start']} \u2192 {ev['last_end']} over {ev['distinct_days']} distinct days; "
+                   f"rows with End < Start: {ev['rows_with_end_before_start']}")
+        rows = [{"action": a, "rows": v["n"], "Start\u2192End min (min)": v["duration_min_min"],
+                 "median": v["duration_min_median"], "max": v["duration_min_max"]}
+                for a, v in ev["by_action"].items()]
+        out.append("\nPer-action row counts and the interval between the logged Start Time and End Time "
+                   "(how these intervals map to physical door state must be confirmed from the paper):\n")
+        out.append(md_table(pd.DataFrame(rows)))
     out.append("\nFirst rows exactly as stored:\n")
     out.append(md_table(pd.DataFrame(summary["head"])))
     return "\n".join(out)
