@@ -10,5 +10,9 @@
   checks, exploratory (experimental) threshold-crossing events, descriptive target-candidate table, figures,
   auto-generated `docs/DATASET_AUDIT_REPORT.md`.
 - 21 pytest tests (synthetic fixtures only).
+### Fixed (found by testing on the real, md5-verified `experiment_actions.csv`)
+- Action-log timestamps are now built from `Date` + `Start Time`; time-only columns are never parsed as dates.
+- Timeline plot shades `Door opened` intervals, marks `Products in/out` and `Begin/End`; report lists per-action counts and durations.
+- Tests: 23 passing (added real-layout and time-only-column tests).
 ### Not yet done
 - The audit has not been run on the real dataset (sandbox had no access to zenodo.org).

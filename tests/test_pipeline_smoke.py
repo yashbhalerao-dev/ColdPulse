@@ -26,7 +26,8 @@ def test_full_pipeline_on_synthetic_layout(tmp_path):
         _fake_logger(d / "logger1.csv", seed=1)
         _fake_logger(d / "logger2.csv", seed=2, hole=True)
     (data / "experiment_actions.csv").write_text(
-        "date;time;action\n01.02.2025;00:10:00;door_open\n01.02.2025;00:20:00;door_close\n", encoding="utf-8")
+        "Date;Action;Start Time;End Time\n2025-02-01;Door opened;00:10:00;00:15:00\n"
+        "2025-02-01;Door closed;00:15:00;00:20:00\n2025-02-01;Products in;00:12:00;00:12:00\n", encoding="utf-8")
     cfg = load_audit_config()
     out, figs, report = tmp_path / "audit", tmp_path / "figs", tmp_path / "REPORT.md"
     run(data, out, figs, report, cfg, load_dataset_config(), ["raw", "preprocessed"])
@@ -37,3 +38,4 @@ def test_full_pipeline_on_synthetic_layout(tmp_path):
     gaps = pd.read_csv(out / "raw" / "gaps.csv")
     assert set(gaps["sensor"]) == {"logger2"}
     assert (out / "actions_summary.json").is_file()
+    assert "Door opened" in report.read_text(encoding="utf-8")

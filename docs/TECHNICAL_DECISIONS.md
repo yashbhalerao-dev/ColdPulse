@@ -10,3 +10,4 @@
 | 6 | Threshold crossings use experimental thresholds in `configs/audit.json` with a minimum duration | Avoid treating one noisy DHT22 sample as an excursion; no universal limit assumed | Fixed 8 °C |
 | 7 | Audit does not pick a target sensor | Target choice is a methodology decision requiring team approval | Auto-selecting the most complete sensor |
 | 8 | MIT licence for original code | Permissive, simple; dataset keeps CC BY 4.0 separately | Apache-2.0 (also fine; change if the team prefers) |
+| 9 | Dedicated parser for the action-log layout (`Date`, `Action`, `Start Time`, `End Time`); time-only columns are refused | The real `experiment_actions.csv` has a time-only column that a generic parser silently dated as "today" (caught while testing on the real file) | Generic timestamp guessing only |

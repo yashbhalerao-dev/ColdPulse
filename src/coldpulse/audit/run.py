@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from coldpulse.audit import plots
-from coldpulse.audit.actions import detect_event_timestamps, summarize_table
+from coldpulse.audit.actions import detect_event_timestamps, load_action_events, summarize_table
 from coldpulse.audit.metrics import sensor_summary, target_candidates, threshold_crossings
 from coldpulse.audit.report import build_report
 from coldpulse.config import load_audit_config, load_dataset_config, repo_root, setup_logging
@@ -61,7 +61,7 @@ def _file_checks(data_dir: Path, ds_cfg: dict) -> list[dict]:
 
 
 def audit_source(source: str, data_dir: Path, out_dir: Path, figures_dir: Path, cfg: dict,
-                 event_times: pd.Series | None) -> None:
+                 events: pd.DataFrame | None) -> None:
     src_dir = _find_source_dir(data_dir, source)
     files = discover_logger_files(src_dir)
     if not files:
@@ -93,7 +93,7 @@ def audit_source(source: str, data_dir: Path, out_dir: Path, figures_dir: Path, 
     target_candidates(summ).to_csv(sdir / "target_candidates.csv", index=False)
 
     figures_dir.mkdir(parents=True, exist_ok=True)
-    plots.plot_timelines(data, cfg, figures_dir / f"audit_{source}_timelines.png", source, event_times)
+    plots.plot_timelines(data, cfg, figures_dir / f"audit_{source}_timelines.png", source, events)
     plots.plot_availability(data, cfg, figures_dir / f"audit_{source}_availability.png", source)
     plots.plot_interval_hist(data, cfg, figures_dir / f"audit_{source}_intervals.png", source)
 
@@ -101,20 +101,26 @@ def audit_source(source: str, data_dir: Path, out_dir: Path, figures_dir: Path, 
 def run(data_dir: Path, out_dir: Path, figures_dir: Path, report_path: Path, cfg: dict, ds_cfg: dict,
         sources: list[str]) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
-    event_times = None
+    events = None
     for fname, key in (("experiment_actions.csv", "actions_summary.json"), ("overview.csv", "overview_summary.json")):
         p = data_dir / fname
         if p.is_file():
             table = read_table_generic(p)
             (out_dir / key).write_text(json.dumps(summarize_table(table), indent=2), encoding="utf-8")
             if fname == "experiment_actions.csv":
-                event_times, how = detect_event_timestamps(table)
-                log.info("Action timestamps: %s", how)
+                events = load_action_events(table)
+                if events is None:
+                    ts, how = detect_event_timestamps(table)
+                    log.warning("Action log layout not recognised; timestamps: %s", how)
+                    if ts is not None:
+                        events = pd.DataFrame({"action": "event", "start": ts, "end": ts})
+                else:
+                    log.info("Action log: %d rows, %s -> %s", len(events), events["start"].min(), events["end"].max())
         else:
             log.warning("%s not found in %s (skipping)", fname, data_dir)
 
     for source in sources:
-        audit_source(source, data_dir, out_dir, figures_dir, cfg, event_times)
+        audit_source(source, data_dir, out_dir, figures_dir, cfg, events)
 
     meta = {"dataset": ds_cfg["record"], "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "git_commit": _git_commit(), "python": platform.python_version(), "pandas": pd.__version__,
