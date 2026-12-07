@@ -1,0 +1,115 @@
+{
+  "n_rows": 127,
+  "columns": [
+    "Date",
+    "Action",
+    "Start Time",
+    "End Time"
+  ],
+  "dtypes": {
+    "Date": "str",
+    "Action": "str",
+    "Start Time": "str",
+    "End Time": "str"
+  },
+  "head": [
+    {
+      "Date": "2024-09-02",
+      "Action": "Begin",
+      "Start Time": "09:45:00",
+      "End Time": "09:45:00"
+    },
+    {
+      "Date": "2024-09-02",
+      "Action": "Door opened",
+      "Start Time": "10:45:00",
+      "End Time": "10:46:00"
+    },
+    {
+      "Date": "2024-09-02",
+      "Action": "Door closed",
+      "Start Time": "10:46:00",
+      "End Time": "10:51:00"
+    },
+    {
+      "Date": "2024-09-02",
+      "Action": "Door opened",
+      "Start Time": "10:51:00",
+      "End Time": "10:52:00"
+    },
+    {
+      "Date": "2024-09-02",
+      "Action": "Door closed",
+      "Start Time": "10:52:00",
+      "End Time": "10:57:00"
+    }
+  ],
+  "categorical_value_counts": {
+    "Date": {
+      "2024-09-09": 26,
+      "2024-09-05": 22,
+      "2024-09-02": 21,
+      "2024-09-06": 17,
+      "2024-09-04": 16,
+      "2024-09-03": 12,
+      "2024-09-10": 7,
+      "2024-09-11": 6
+    },
+    "Action": {
+      "Door opened": 56,
+      "Door closed": 51,
+      "Products in": 9,
+      "Products out": 9,
+      "Begin": 1,
+      "End": 1
+    }
+  },
+  "events": {
+    "first_start": "2024-09-02 09:45:00",
+    "last_end": "2024-09-11 11:22:00",
+    "distinct_days": 8,
+    "rows_with_end_before_start": 0,
+    "by_action": {
+      "Begin": {
+        "n": 1,
+        "duration_min_min": 0.0,
+        "duration_min_median": 0.0,
+        "duration_min_max": 0.0
+      },
+      "Door opened": {
+        "n": 56,
+        "duration_min_min": 1.0,
+        "duration_min_median": 15.0,
+        "duration_min_max": 30.0
+      },
+      "Door closed": {
+        "n": 51,
+        "duration_min_min": 0.0,
+        "duration_min_median": 30.0,
+        "duration_min_max": 160.0
+      },
+      "Products in": {
+        "n": 9,
+        "duration_min_min": 0.0,
+        "duration_min_median": 0.0,
+        "duration_min_max": 0.0
+      },
+      "Products out": {
+        "n": 9,
+        "duration_min_min": 0.0,
+        "duration_min_median": 0.0,
+        "duration_min_max": 0.0
+      },
+      "End": {
+        "n": 1,
+        "duration_min_min": 0.0,
+        "duration_min_median": 0.0,
+        "duration_min_max": 0.0
+      }
+    }
+  },
+  "timestamp_detection": "Date + Start Time columns (action-log layout)",
+  "timestamp_min": "2024-09-02 09:45:00",
+  "timestamp_max": "2024-09-11 11:22:00",
+  "timestamp_unparseable_rows": 0
+}

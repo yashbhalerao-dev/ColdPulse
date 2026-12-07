@@ -1,0 +1,91 @@
+{
+  "n_rows": 42,
+  "columns": [
+    "Sensor",
+    "SENSOR01",
+    "SENSOR02",
+    "SENSOR03",
+    "SENSOR04",
+    "SENSOR05",
+    "SENSOR06",
+    "SENSOR07",
+    "SENSOR08",
+    "SENSOR09"
+  ],
+  "dtypes": {
+    "Sensor": "str",
+    "SENSOR01": "str",
+    "SENSOR02": "str",
+    "SENSOR03": "str",
+    "SENSOR04": "str",
+    "SENSOR05": "str",
+    "SENSOR06": "str",
+    "SENSOR07": "str",
+    "SENSOR08": "str",
+    "SENSOR09": "str"
+  },
+  "head": [
+    {
+      "Sensor": "Start",
+      "SENSOR01": "2024-09-02 09:26:30",
+      "SENSOR02": "2024-09-02 09:26:20",
+      "SENSOR03": "2024-09-02 09:27:50",
+      "SENSOR04": "2024-09-02 09:28:45",
+      "SENSOR05": "2024-09-09 16:13:15",
+      "SENSOR06": "2024-09-02 09:31:55",
+      "SENSOR07": "2024-09-02 09:33:30",
+      "SENSOR08": "2024-09-02 09:35:25",
+      "SENSOR09": "2024-09-09 14:00:00"
+    },
+    {
+      "Sensor": "End",
+      "SENSOR01": "2024-09-11 11:28:30",
+      "SENSOR02": "2024-09-11 11:27:55",
+      "SENSOR03": "2024-09-11 11:24:55",
+      "SENSOR04": "2024-09-11 03:32:40",
+      "SENSOR05": "2024-09-11 11:28:40",
+      "SENSOR06": "2024-09-11 11:25:45",
+      "SENSOR07": "2024-09-11 11:27:10",
+      "SENSOR08": "2024-09-11 11:27:15",
+      "SENSOR09": "2024-09-11 11:26:20"
+    },
+    {
+      "Sensor": "Missing Start",
+      "SENSOR01": "2024-09-09 07:04:15",
+      "SENSOR02": NaN,
+      "SENSOR03": "2024-09-02 09:35:25",
+      "SENSOR04": "2024-09-11 03:32:45",
+      "SENSOR05": "2024-09-02 09:35:25",
+      "SENSOR06": NaN,
+      "SENSOR07": NaN,
+      "SENSOR08": NaN,
+      "SENSOR09": "2024-09-02 09:35:25"
+    },
+    {
+      "Sensor": "Missing End",
+      "SENSOR01": "2024-09-09 08:24:40",
+      "SENSOR02": NaN,
+      "SENSOR03": "2024-09-06 14:07:55",
+      "SENSOR04": "2024-09-11 11:24:55",
+      "SENSOR05": "2024-09-09 16:13:10",
+      "SENSOR06": NaN,
+      "SENSOR07": NaN,
+      "SENSOR08": NaN,
+      "SENSOR09": "2024-09-09 13:59:55"
+    },
+    {
+      "Sensor": "Length",
+      "SENSOR01": "155869",
+      "SENSOR02": "156835",
+      "SENSOR03": "84444",
+      "SENSOR04": "151168",
+      "SENSOR05": "31101",
+      "SENSOR06": "156835",
+      "SENSOR07": "156835",
+      "SENSOR08": "156835",
+      "SENSOR09": "32700"
+    }
+  ],
+  "categorical_value_counts": {},
+  "timestamp_detection": "no timestamp column could be parsed from column names"
+}

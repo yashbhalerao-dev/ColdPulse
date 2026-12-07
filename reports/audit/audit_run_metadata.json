@@ -1,0 +1,66 @@
+{
+  "dataset": {
+    "title": "Temperature and Humidity Time Series of Cold Storage Room Monitoring",
+    "zenodo_record_id": "15130001",
+    "doi": "10.5281/zenodo.15130001",
+    "url": "https://zenodo.org/records/15130001",
+    "version": "v1",
+    "licence": "CC-BY-4.0 (Creative Commons Attribution 4.0 International)",
+    "creators": [
+      "Henrichs, Elia (University of Hohenheim)",
+      "Stoll, Florian (University of Hohenheim)",
+      "Krupitzer, Christian (University of Hohenheim)"
+    ],
+    "described_by": "10.1109/ACSOS-C66519.2025.00033",
+    "source_of": "10.3390/jsan14050102",
+    "metadata_checked_on": "2026-11-21 (Zenodo page, stored copy); Zenodo lists the record as modified 2026-02-24",
+    "nominal_sampling_s_per_record": 5
+  },
+  "run_utc": "2026-12-07T05:05:55+00:00",
+  "git_commit": "d0627b9",
+  "python": "3.12.10",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "file_checks": [
+    {
+      "file": "Raw.zip",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "Preprocessed.zip",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "experiment_actions.csv",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "overview.csv",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "DataPreprocessing.ipynb",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "DataPreliminaryAnalysis.ipynb",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "temphum_logger.ino",
+      "present": true,
+      "md5_matches_config": true
+    },
+    {
+      "file": "Arduino_setup_sketch_v1.png",
+      "present": true,
+      "md5_matches_config": true
+    }
+  ]
+}

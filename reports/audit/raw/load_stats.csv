@@ -1,0 +1,10 @@
+sensor,total_lines,header_lines,blank_lines,rows_without_timestamp,malformed_lines,rows_loaded,timestamp_unparseable,temperature_unparseable,humidity_unparseable,malformed_samples
+SENSOR01,156021,2,0,0,0,156019,0,0,0,
+SENSOR02,156981,1,0,0,0,156980,0,0,0,
+SENSOR03,84454,4,0,0,0,84450,0,0,0,
+SENSOR04,151249,1,0,0,0,151248,0,0,0,
+SENSOR05,31147,1,0,0,0,31146,0,0,0,
+SENSOR06,156888,1,0,0,0,156887,0,0,0,
+SENSOR07,156886,1,0,0,0,156885,0,0,0,
+SENSOR08,156864,1,0,0,0,156863,0,0,0,
+SENSOR09,32718,1,0,0,0,32717,0,0,0,
