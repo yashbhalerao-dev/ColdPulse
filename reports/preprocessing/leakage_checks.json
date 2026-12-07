@@ -1,0 +1,29 @@
+[
+  {
+    "cut": "2024-09-06 00:43:33",
+    "origins_compared": 62738,
+    "features_compared": 41,
+    "features_that_changed": [],
+    "passed": true,
+    "target": "SENSOR07",
+    "resolution": "5s"
+  },
+  {
+    "cut": "2024-09-06 00:44:36",
+    "origins_compared": 5228,
+    "features_compared": 41,
+    "features_that_changed": [],
+    "passed": true,
+    "target": "SENSOR07",
+    "resolution": "1min_mean"
+  },
+  {
+    "cut": "2024-09-06 00:44:36",
+    "origins_compared": 5228,
+    "features_compared": 41,
+    "features_that_changed": [],
+    "passed": true,
+    "target": "SENSOR07",
+    "resolution": "1min_median"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "run_utc": "2026-12-07T11:23:34+00:00",
+  "git_commit": "5080eb9",
+  "python": "3.12.10",
+  "pandas": "3.1.0",
+  "numpy": "2.5.4",
+  "inputs_md5": {
+    "Raw.zip": "9af88d88cd9aba6f893e5e76eff2d3dd",
+    "Preprocessed.zip": "952eb73cdbc03f5d6319aaf8607c98e6",
+    "experiment_actions.csv": "63507fe89c3ff8047baba0d279735a93"
+  },
+  "preprocess_config": {
+    "_comment": "v0.2 preprocessing settings. Sensor roles come from the journal article DOI 10.3390/jsan14050102 (Sensors 3-9 fixed, Sensors 1-2 movable in water crates). Target choices are the team's decisions of 2026-12-07. Thresholds/windows below are experimental settings, not safety limits.",
+    "targets": {
+      "primary": "SENSOR07",
+      "secondary": [
+        "SENSOR02"
+      ],
+      "comparison": [
+        "SENSOR08"
+      ],
+      "excluded_insufficient_coverage": [
+        "SENSOR03",
+        "SENSOR05",
+        "SENSOR09"
+      ]
+    },
+    "reference_sensors": {
+      "SENSOR07": [
+        "SENSOR06",
+        "SENSOR08"
+      ],
+      "SENSOR08": [
+        "SENSOR06",
+        "SENSOR07"
+      ],
+      "SENSOR02": [
+        "SENSOR06",
+        "SENSOR07",
+        "SENSOR08"
+      ]
+    },
+    "resolutions": [
+      {
+        "name": "5s",
+        "step_s": 5,
+        "agg": "mean"
+      },
+      {
+        "name": "1min_mean",
+        "step_s": 60,
+        "agg": "mean"
+      },
+      {
+        "name": "1min_median",
+        "step_s": 60,
+        "agg": "median"
+      }
+    ],
+    "min_bin_coverage": 0.75,
+    "horizons_min": [
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "lag_minutes": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      15,
+      30
+    ],
+    "roll_minutes": [
+      5,
+      15,
+      30
+    ],
+    "ref_diff_minutes": [
+      5,
+      15
+    ],
+    "event_window_min": 60,
+    "event_cap_min": 1440,
+    "disturbance_post_min": 15,
+    "split": {
+      "train": 0.6,
+      "val": 0.2,
+      "test": 0.2,
+      "boundaries_override": null
+    },
+    "investigation": {
+      "movable_sensors": [
+        "SENSOR01",
+        "SENSOR02"
+      ],
+      "delta_c": 5.0,
+      "min_duration_min": 10,
+      "merge_gap_min": 5
+    }
+  }
+}

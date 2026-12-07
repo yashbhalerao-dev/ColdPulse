@@ -1,0 +1,6 @@
+threshold_c,share_of_time_above,upward_crossings,events_min_duration
+2.0,1.0,0,0
+4.0,1.0,0,0
+6.0,0.9996174445294568,2,2
+8.0,0.46679418515684773,21,11
+10.0,0.2602142310635042,40,36
