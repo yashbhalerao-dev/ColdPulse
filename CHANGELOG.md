@@ -1,6 +1,16 @@
 # Changelog
 
-## [0.1.0] — in progress (code complete; awaiting real-data audit run)
+## [0.2.0] — code complete (real-data run pending)
+### Added
+- `coldpulse.preprocess`: raw-preserving right-labelled resampling (5 s / 1 min mean / 1 min median), common-window alignment,
+  causal feature builder (lags, rolling stats, reference-sensor features), door-state features, 5-30 min targets,
+  disturbance evaluation label, purged chronological train/val/test split.
+- Leakage check (feature equality after deleting the future) and raw-vs-preprocessed cross-check.
+- Threshold applicability table and data-inferred high-temperature segment investigation.
+- `scripts/run_v02.py`, `configs/preprocess.json`; docs `RESEARCH_GAP.md`, `AUDIT_REVIEW.md`, updated decisions and notes.
+- 18 new tests (41 total, all passing in the authoring sandbox).
+
+## [0.1.0] — accepted (audit run on the real dataset 2026-12-07; all file md5 matched)
 ### Added
 - Repository foundation: README, LICENSE (MIT, code only), .gitignore, pyproject, requirements.
 - `configs/dataset.json` with Zenodo 15130001 provenance, licence and per-file md5 values.
@@ -14,5 +24,3 @@
 - Action-log timestamps are now built from `Date` + `Start Time`; time-only columns are never parsed as dates.
 - Timeline plot shades `Door opened` intervals, marks `Products in/out` and `Begin/End`; report lists per-action counts and durations.
 - Tests: 23 passing (added real-layout and time-only-column tests).
-### Not yet done
-- The audit has not been run on the real dataset (sandbox had no access to zenodo.org).

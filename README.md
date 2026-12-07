@@ -5,21 +5,23 @@ ColdPulse is a research-oriented cold-storage temperature forecasting system usi
 **Team NeuroSquad** — Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | **College:** Vishwakarma Institute of Technology (VIT), Pune
 
-> **Status: v0.1 — repository foundation and dataset audit.** No model has been trained yet and there is no
-> application yet. Nothing in this repository claims any forecasting result. See `DEVELOPMENT_STATUS.md`.
+> **Status: v0.2 — data engineering and preprocessing (code complete).** v0.1 (dataset audit) is done on the real data.
+> No model has been trained yet and there is no application yet; nothing here claims a forecasting result.
+> See `DEVELOPMENT_STATUS.md` and `NEXT_STEPS.md`.
 
 ## Research direction
 Physics-Guided Residual Learning (PGRL) for multi-horizon temperature forecasting under disturbance events
 (e.g. door openings) in cold storage: a Newton's-Law-of-Cooling physical model plus an XGBoost model that learns the
 residual, compared against persistence, physics-only and XGBoost-only baselines using chronological evaluation.
 This is **software-only**: it uses a published historical sensor dataset and historical replay. It is **not** live IoT monitoring.
+Residual learning itself is an established idea; see `docs/RESEARCH_GAP.md` for what we may and may not claim.
 
 ## Dataset (not stored in git)
 Henrichs, E., Stoll, F., Krupitzer, C. (2025). *Temperature and Humidity Time Series of Cold Storage Room Monitoring.*
 Zenodo. https://doi.org/10.5281/zenodo.15130001 — licensed **CC BY 4.0**. Please cite it and the paper it is described by
 (DOI 10.1109/ACSOS-C66519.2025.00033). Files are downloaded by script and verified by md5 (`configs/dataset.json`).
 
-## Quick start (Windows PowerShell, Python 3.11)
+## Quick start (Windows PowerShell, Python 3.11 or newer)
 ```powershell
 git clone https://github.com/yashbhalerao-dev/ColdPulse.git
 cd ColdPulse
@@ -30,25 +32,26 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 
 pytest                                   # unit tests (synthetic fixtures only)
-python scripts/download_dataset.py       # downloads ~11 MB from Zenodo into data/raw, md5-verified
-python scripts/run_audit.py              # writes reports/audit/*, reports/figures/*, docs/DATASET_AUDIT_REPORT.md
+python scripts/download_dataset.py       # ~11 MB from Zenodo into data/raw, md5-verified
+python scripts/run_audit.py              # v0.1: audit -> reports/audit, docs/DATASET_AUDIT_REPORT.md
+python scripts/run_v02.py                # v0.2: datasets, leakage checks -> reports/preprocessing, docs/DATA_QUALITY_REPORT.md
 ```
 
 ## Repository layout
 ```
-configs/        dataset.json (source, md5, licence), audit.json (audit settings; thresholds are EXPERIMENTAL)
+configs/        dataset.json, audit.json, preprocess.json (targets, resolutions, windows, split; thresholds are EXPERIMENTAL)
 data/           raw/ and processed/ are git-ignored (downloaded / generated)
-docs/           DATASET_AUDIT_REPORT.md, TECHNICAL_DECISIONS.md, RESEARCH_NOTES.md
-reports/        audit/ (CSV/JSON outputs), figures/
-scripts/        download_dataset.py, run_audit.py
-src/coldpulse/  config.py, data/ (download, loader), audit/ (metrics, actions, plots, report, run)
-tests/          pytest suite
+docs/           audit + data-quality reports, AUDIT_REVIEW, RESEARCH_GAP, RESEARCH_NOTES, TECHNICAL_DECISIONS
+reports/        audit/, preprocessing/, figures/
+scripts/        download_dataset.py, run_audit.py, run_v02.py
+src/coldpulse/  config.py, data/ (download, loader), audit/, preprocess/ (series, events, features, splits, dataset, quality, investigate, run)
+tests/          pytest suite (41 tests)
 ```
 
 ## Integrity rules
 No fabricated metrics, no random values standing in for model output, no door-opening event treated as a temperature
-excursion, no threshold presented as a universal safe limit. Tests use synthetic fixtures only to check code paths;
-they never produce reported results.
+excursion, no threshold presented as a universal safe limit, no imputed value treated as an observation. Tests use synthetic
+fixtures only to check code paths and leakage properties; they never produce reported results.
 
 ## Licence
 Original code: MIT (see `LICENSE`). The dataset keeps its own CC BY 4.0 licence and attribution.

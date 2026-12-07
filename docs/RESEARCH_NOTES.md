@@ -13,7 +13,7 @@ Every statement below is tagged with where it comes from. Nothing here is a mode
   Sensor relocation times therefore cannot be read from it.
 - How each row's Start/End maps to the physical door state is not documented in the file; confirm from the papers before using it.
 
-## B. Reported by the dataset authors in `overview.csv` (copy fetched from Zenodo; md5 NOT verified — to be re-checked by the audit)
+## B. Reported by the dataset authors in `overview.csv` (file md5 verified by the real audit; values below match the audit's own measurements)
 Column names are `SENSOR01`…`SENSOR09`. Rows at 5 s sampling:
 SENSOR02/06/07/08 = 156 835 (complete record); SENSOR01 = 155 869; SENSOR04 = 151 168; SENSOR03 = 84 444; SENSOR05 = 31 101; SENSOR09 = 32 700.
 
@@ -46,11 +46,21 @@ SENSOR02/06/07/08 = 156 835 (complete record); SENSOR01 = 155 869; SENSOR04 = 15
 - Sensor means range from 6.5 to 11.9 °C, so no single threshold such as 8 °C describes all sensors; thresholds stay experimental.
 - Sensors 5 and 9 have under two days of data; Sensor 3 under five.
 
+## D2. Verified by the real audit (2026-12-07, all 8 file md5 matched)
+- Raw logger files are `SENSOR01.csv`…`SENSOR09.csv` (preprocessed: `SENSORnn_preprocessed.csv`), all on a regular 5 s lattice;
+  every sensor without a gap has median/p95/max interval 5 s. Gaps: SENSOR01 4835 s on 2024-09-09 (07:04:10–08:24:45);
+  SENSOR03 362 295 s (2024-09-02 → 09-06 14:08).
+- SENSOR07: 2024-09-02 09:33:30 → 09-11 11:27:10, 217.894 h, 156 885 readings, no gaps, T 6.0–22.8 °C (median 7.5), RH 53.5–99.9 %.
+- Preprocessed files cover 2024-09-02 09:35:25 → 09-11 11:24:55 (156 835 rows) with NaN where there is no reading.
+- No temperature outside the DHT22 range and no unparseable readings in any file.
+- All sensors have minima 4.8–9.0 °C: 2 °C and 4 °C thresholds are always exceeded.
+- Door rows in the action log form contiguous intervals (98 of 99 consecutive same-day pairs chain End -> next Start);
+  56 door-open rows per 8 days, 40–180 open-minutes per day.
+
 ## E. Still unverified (must come from the actual downloaded files or papers)
-- Folder and file names inside Raw.zip / Preprocessed.zip, and how files map to SENSOR numbers.
 - Actual relocation times of Sensors 1 and 2 (not in the action log).
 - Which fixed sensor best represents room air for the physics boundary condition.
-- Whether any experimental threshold produces genuine excursion events.
+- Meaning of the action-log Start/End times (structure observed, documentation not yet found).
 
 ## Assumptions
 - Thresholds in `configs/audit.json` are exploratory, not safety limits.
