@@ -5,8 +5,8 @@ ColdPulse is a research-oriented cold-storage temperature forecasting system usi
 **Team NeuroSquad** — Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | **College:** Vishwakarma Institute of Technology (VIT), Pune
 
-> **Status: v0.2 — data engineering and preprocessing (code complete).** v0.1 (dataset audit) is done on the real data.
-> No model has been trained yet and there is no application yet; nothing here claims a forecasting result.
+> **Status: v0.3 — physics baseline done on the real data** (v0.1 audit and v0.2 preprocessing accepted).
+> XGBoost / PGRL models (v0.4) and the Streamlit application (v0.6) are not built yet. Results so far: `reports/physics/PHYSICS_RESULTS.md`, `docs/PHYSICS_MODEL_REPORT.md`.
 > See `DEVELOPMENT_STATUS.md` and `NEXT_STEPS.md`.
 
 ## Research direction
@@ -35,6 +35,7 @@ pytest                                   # unit tests (synthetic fixtures only)
 python scripts/download_dataset.py       # ~11 MB from Zenodo into data/raw, md5-verified
 python scripts/run_audit.py              # v0.1: audit -> reports/audit, docs/DATASET_AUDIT_REPORT.md
 python scripts/run_v02.py                # v0.2: datasets, leakage checks -> reports/preprocessing, docs/DATA_QUALITY_REPORT.md
+python scripts/run_v03.py                # v0.3: physics baseline -> reports/physics (summary committed, large tables regenerated)
 ```
 
 ## Repository layout
@@ -42,10 +43,10 @@ python scripts/run_v02.py                # v0.2: datasets, leakage checks -> rep
 configs/        dataset.json, audit.json, preprocess.json (targets, resolutions, windows, split; thresholds are EXPERIMENTAL)
 data/           raw/ and processed/ are git-ignored (downloaded / generated)
 docs/           audit + data-quality reports, AUDIT_REVIEW, RESEARCH_GAP, RESEARCH_NOTES, TECHNICAL_DECISIONS
-reports/        audit/, preprocessing/, figures/
-scripts/        download_dataset.py, run_audit.py, run_v02.py
-src/coldpulse/  config.py, data/ (download, loader), audit/, preprocess/ (series, events, features, splits, dataset, quality, investigate, run)
-tests/          pytest suite (41 tests)
+reports/        audit/, preprocessing/, physics/, figures/
+scripts/        download_dataset.py, run_audit.py, run_v02.py, run_v03.py
+src/coldpulse/  config.py, data/, audit/, preprocess/, physics/ (newton, fit, run), evaluation/ (metrics), experiments/ (common)
+tests/          pytest suite (57 tests)
 ```
 
 ## Integrity rules

@@ -1,6 +1,17 @@
 # Changelog
 
-## [0.2.0] — code complete (real-data run pending)
+## [0.3.0] — physics model (real-data results)
+### Added
+- `coldpulse.physics`: Newton cooling with optional affine boundary and door-open forcing; closed form verified against `scipy` ODE integration;
+  training-only least-squares fitting; implied-time-constant consistency diagnostic.
+- `coldpulse.evaluation.metrics`: MAE/RMSE/R2/bias, identical-row comparison across models, slices (all, disturbance, quiet, in_room, out_of_room), skill vs persistence.
+- `coldpulse.experiments.common`, `scripts/run_v03.py`, `reports/physics/PHYSICS_RESULTS.md`, `docs/PHYSICS_MODEL_REPORT.md`.
+- Dataset feature `lbl_out_of_room_inferred` (evaluation label, causal, data-inferred).
+### Fixed
+- Logger CSV discovery is case-insensitive (the real files are `SENSORnn.CSV`; found when running on Linux).
+- 57 tests pass.
+
+## [0.2.0] — accepted (team run and independent reproduction on the real dataset)
 ### Added
 - `coldpulse.preprocess`: raw-preserving right-labelled resampling (5 s / 1 min mean / 1 min median), common-window alignment,
   causal feature builder (lags, rolling stats, reference-sensor features), door-state features, 5-30 min targets,
