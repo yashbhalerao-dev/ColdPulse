@@ -57,6 +57,18 @@ SENSOR02/06/07/08 = 156 835 (complete record); SENSOR01 = 155 869; SENSOR04 = 15
 - Door rows in the action log form contiguous intervals (98 of 99 consecutive same-day pairs chain End -> next Start);
   56 door-open rows per 8 days, 40–180 open-minutes per day.
 
+## D3. Verified by the real v0.2 run (reproduced independently on 2026-12-07)
+- The authors' preprocessed files contain no value without a raw counterpart and no differing value for any sensor (cross-check): they are the raw data trimmed to
+  2024-09-02 09:35:25 - 2024-09-11 11:24:55 and padded with NaN; nothing is imputed.
+- Split sizes at 1 min: train 7812, validation 2554, test 2584 origins; door-disturbance origins 1332 / 268 / 184. The test split therefore contains only a few door openings.
+- SENSOR01 and SENSOR02 show long data-inferred out-of-room periods at about 22 degC (e.g. 2024-09-09 16:20 -> 09-10 08:16 and 09-10 13:20 -> 09-11 09:08 for SENSOR02),
+  i.e. most of SENSOR02's test split.
+- Thresholds on SENSOR07 (1 min): 2 and 4 degC always exceeded; 6 degC exceeded 100 % of the time (2 crossings); 8 degC 46.7 % of time (21 crossings, 11 lasting >= 5 min);
+  10 degC 26.0 % (40 crossings, 36 lasting >= 5 min).
+
+## D4. v0.3 physics findings
+See `docs/PHYSICS_MODEL_REPORT.md`: plain Newton cooling toward other room sensors does not beat persistence for the fixed air sensors; door-forced physics reduces error in door-open periods.
+
 ## E. Still unverified (must come from the actual downloaded files or papers)
 - Actual relocation times of Sensors 1 and 2 (not in the action log).
 - Which fixed sensor best represents room air for the physics boundary condition.
