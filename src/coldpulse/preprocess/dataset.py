@@ -13,7 +13,9 @@ def spec_from_config(pp: dict, step_s: int, use_events: bool = True) -> FeatureS
     return FeatureSpec(step_s=step_s, horizons_min=tuple(pp["horizons_min"]), lag_minutes=tuple(pp["lag_minutes"]),
                        roll_minutes=tuple(pp["roll_minutes"]), ref_diff_minutes=tuple(pp["ref_diff_minutes"]),
                        use_events=use_events, event_window_min=pp["event_window_min"],
-                       event_cap_min=pp["event_cap_min"], disturbance_post_min=pp["disturbance_post_min"])
+                       event_cap_min=pp["event_cap_min"], disturbance_post_min=pp["disturbance_post_min"],
+                       regime_delta_c=pp.get("regime", {}).get("delta_c", 5.0),
+                       regime_window_min=pp.get("regime", {}).get("window_min", 10))
 
 
 def build_dataset(obs: dict[str, pd.DataFrame], target: str, refs: list[str], events: pd.DataFrame | None,

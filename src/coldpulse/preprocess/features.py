@@ -25,6 +25,8 @@ class FeatureSpec:
     event_window_min: int = 60
     event_cap_min: int = 1440
     disturbance_post_min: int = 15
+    regime_delta_c: float = 5.0
+    regime_window_min: int = 10
 
 
 def steps(minutes: float, step_s: int) -> int:
@@ -58,6 +60,10 @@ def build_features(target: pd.DataFrame, refs: dict[str, pd.DataFrame], events: 
         cols["T_minus_Rmed"] = T - Rmed
         for m in spec.ref_diff_minutes:
             cols[f"dRmed_{m}m"] = Rmed - Rmed.shift(steps(m, spec.step_s))
+        # EVALUATION label, data-inferred and causal: warmer than the room reference by > delta for the whole last window.
+        # Marks periods in which a movable sensor is presumably outside the cold room. Not a logged event, not a model input.
+        n = steps(spec.regime_window_min, spec.step_s)
+        regime = ((T - Rmed).rolling(n, min_periods=n).min() > spec.regime_delta_c).fillna(False)
     feats = pd.DataFrame(cols, index=idx)
     if spec.use_events and events is not None:
         feats = feats.join(event_features(idx, events, spec.event_window_min, spec.event_cap_min))
@@ -65,6 +71,8 @@ def build_features(target: pd.DataFrame, refs: dict[str, pd.DataFrame], events: 
         feats[f"y_{h}m"] = T.shift(-steps(h, spec.step_s))
     if events is not None:
         feats["lbl_disturbance"] = disturbance_label(idx, events, spec.disturbance_post_min).to_numpy()
+    if refs:
+        feats["lbl_out_of_room_inferred"] = regime.to_numpy()
     feats.index.name = "t"
     return feats
 

@@ -106,8 +106,9 @@ def discover_logger_files(root: str | Path) -> list[Path]:
     root = Path(root)
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {root}")
-    files = [p for p in root.rglob("*.csv")
-             if "__MACOSX" not in p.parts and not p.name.startswith("._")]
+    files = [p for p in root.rglob("*")
+             if p.is_file() and p.suffix.lower() == ".csv"          # real files are SENSOR01.CSV (upper case)
+             and "__MACOSX" not in p.parts and not p.name.startswith("._")]
     return sorted(files)
 
 

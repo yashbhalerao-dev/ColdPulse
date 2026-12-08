@@ -24,6 +24,7 @@
   "event_window_min": 60,
   "event_cap_min": 1440,
   "disturbance_post_min": 15,
+  "regime": {"delta_c": 5.0, "window_min": 10},
   "split": {"train": 0.6, "val": 0.2, "test": 0.2, "boundaries_override": null},
   "investigation": {"movable_sensors": ["SENSOR01", "SENSOR02"], "delta_c": 5.0, "min_duration_min": 10, "merge_gap_min": 5}
 }

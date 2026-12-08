@@ -1,8 +1,8 @@
-# ColdPulse v0.1 dependencies (dataset acquisition + audit only).
-# Later versions will add scipy, scikit-learn, xgboost, joblib, plotly, streamlit
-# when the code that uses them is actually written (see docs/TECHNICAL_DECISIONS.md).
+# ColdPulse dependencies, added only when code uses them (see docs/TECHNICAL_DECISIONS.md).
+# Later versions add scikit-learn, xgboost, joblib, plotly, streamlit.
 numpy>=1.26
 pandas>=2.2
+scipy>=1.11
 matplotlib>=3.8
 pytest>=8.0
 -e .
