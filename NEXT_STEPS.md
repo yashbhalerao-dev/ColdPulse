@@ -15,12 +15,12 @@ pip install -r requirements.txt
 pytest
 python scripts/run_v02.py
 python scripts/run_v03.py
+python scripts/run_v04.py --targets SENSOR07    # about 3 min per target on one core; then SENSOR08, SENSOR02, and --resolution-experiment
 ```
 
-## Claude's next item: v0.4 (XGBoost and PGRL)
-- Add `xgboost`, `scikit-learn`, `joblib` to requirements when used.
-- Models per target and horizon: persistence; XGBoost-only (features -> y); PGRL (physics base from `physics_door` or the selected physics model + XGBoost on y - physics).
-- Hyper-parameters: small grid chosen on validation only; fixed seed; early stopping on validation; retrain on train only (test untouched).
-- Resolution/aggregation selection on a COMMON target (1-min-mean target at minute boundaries) so 5 s and 1 min models are comparable.
-- Ablations: with/without door-event features; with/without reference sensors.
-- Artefacts: models as XGBoost JSON (text, version-stable) + metadata JSON; `scripts/run_v04.py`; `reports/models/MODEL_RESULTS.md`.
+## Claude's next item: v0.5 (research evaluation)
+- `coldpulse/evaluation/`: paired block bootstrap (blocks = door intervals / hours) for MAE differences (e.g. pgrl vs xgb_delta vs persistence); rolling-origin folds by day.
+- Event-level: forecast-based threshold alarms at 8 and 10 degC on SENSOR07 (true up-crossings >= 5 min); precision/recall, false-alarm rate, lead time. No claim unless events support it.
+- Sensitivity: tree cap 1500, door timestamps shifted +-5 min, with/without events.
+- Error analysis by horizon, regime and door phase; tables (markdown) and a few small SVG figures; `scripts/run_v05.py`; `docs/MODEL_EVALUATION_REPORT.md`.
+- Then v0.6: Streamlit app reading datasets/models via the pipeline (models retrained or loaded from `models/`).
