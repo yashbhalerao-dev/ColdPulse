@@ -41,3 +41,7 @@ reports/physics/*.svg
 reports/physics/physics_results.csv
 reports/physics/physics_candidates_validation.csv
 reports/physics/physics_tau_by_horizon.csv
+reports/models/*.csv
+reports/models/parts/
+reports/models/run_metadata_v04.json
+models/
