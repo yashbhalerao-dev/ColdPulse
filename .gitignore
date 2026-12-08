@@ -35,3 +35,9 @@ logs/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Generated experiment artefacts that are re-created by the scripts (summaries and parameter JSONs ARE committed)
+reports/physics/*.svg
+reports/physics/physics_results.csv
+reports/physics/physics_candidates_validation.csv
+reports/physics/physics_tau_by_horizon.csv

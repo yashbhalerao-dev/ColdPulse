@@ -52,3 +52,10 @@ def test_read_table_generic_sniffs_separator(tmp_path):
     p2 = tmp_path / "t2.csv"
     p2.write_text("a,b\n1,2\n", encoding="utf-8")
     assert list(read_table_generic(p2).columns) == ["a", "b"]
+
+
+def test_discover_matches_uppercase_csv_extension(tmp_path):
+    (tmp_path / "SENSOR01.CSV").write_text("x")
+    (tmp_path / "sensor02.csv").write_text("x")
+    (tmp_path / "notes.txt").write_text("x")
+    assert [p.name for p in discover_logger_files(tmp_path)] == ["SENSOR01.CSV", "sensor02.csv"]
