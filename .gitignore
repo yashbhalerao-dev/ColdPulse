@@ -45,3 +45,5 @@ reports/models/*.csv
 reports/models/parts/
 reports/models/run_metadata_v04.json
 models/
+reports/evaluation/*.csv
+reports/evaluation/*.svg
