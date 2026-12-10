@@ -24,9 +24,10 @@ actions from the experiment log. Primary target SENSOR07 (fixed), comparison SEN
 6. Evaluation on identical rows: MAE by horizon and by door phase, paired block bootstrap, rolling-origin folds, sensitivity to
    door-time errors, threshold-alarm counts at experimental thresholds.
 
-**Main findings.** Residual models beat persistence at 15 min (SENSOR07 MAE 0.271 → 0.224-0.228; intervals exclude 0), and
-door periods gain most (30-min door-row MAE 1.204 → 0.551). There is **no consistent advantage of the physical prior** over XGBoost
-on a persistence residual, and the door-forced physics base is slightly worse.
+**Main findings.** `xgb_delta` and `pgrl_newton` beat persistence at 15 min (SENSOR07 MAE 0.271 → 0.228 and 0.224; intervals exclude 0).
+For `pgrl_door` this is not established on SENSOR07, and at 30 min over all rows no gain is established. Door periods show the
+largest error reduction (`pgrl_newton`, 30-min door-row MAE 1.204 → 0.551; only 6 independent blocks). There is
+**no consistent advantage of the physical prior** over XGBoost on a persistence residual, and the door-forced physics base is slightly worse.
 
 **Limitations.** One experiment, one room, nine days; about nine door openings in the test period; door semantics inferred from the
 action log (a real system needs a door signal); thresholds are experimental, not safety limits; no claim about product safety,
