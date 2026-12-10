@@ -8,7 +8,7 @@ from coldpulse.app.replay import assess, load_sensor, visible
 
 st.title("ColdPulse")
 st.warning("Historical replay of a public dataset, not live monitoring.")
-found = glob.glob("data/raw/extracted/**/*SENSOR07*", recursive=True)
+found = glob.glob("data/raw/extracted/Raw/SENSOR07.CSV")
 path = os.environ.get("COLDPULSE_CSV") or (found[0] if found else None)
 if not path:
     st.error("Dataset not found. Run: python scripts/download_dataset.py")

@@ -1,9 +1,10 @@
 # ColdPulse dependencies, added only when code uses them (see docs/TECHNICAL_DECISIONS.md).
-# Later versions add plotly and streamlit.
+# Later versions may add plotly.
 numpy>=1.26
 pandas>=2.2
 scipy>=1.11
 xgboost>=2.0
 matplotlib>=3.8
+streamlit>=1.30
 pytest>=8.0
 -e .
