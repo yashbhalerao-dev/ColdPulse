@@ -24,3 +24,18 @@ def assess(history: pd.Series, threshold: float, forecast=lambda h: h.iloc[-1]) 
     flag = lambda v: None if pd.isna(v) else bool(v > threshold)
     return {"current": current, "forecast": predicted,
             "observed_breach": flag(current), "forecast_risk": flag(predicted)}
+
+
+def data_status(target: str = "SENSOR07", data_dir=None) -> dict:
+    """Which dataset files the replay page needs are missing; `sensor_file` is found case-insensitively."""
+    from pathlib import Path
+
+    from coldpulse.config import repo_root
+
+    data_dir = Path(data_dir or repo_root() / "data" / "raw")
+    raw_dir = data_dir / "extracted" / "Raw"
+    hits = sorted(p for p in raw_dir.glob("*") if p.name.lower() == f"{target.lower()}.csv") if raw_dir.is_dir() else []
+    missing = [] if hits else [f"data/raw/extracted/Raw/{target}.CSV"]
+    if not (data_dir / "experiment_actions.csv").is_file():
+        missing.append("data/raw/experiment_actions.csv")
+    return {"sensor_file": hits[0] if hits else None, "missing": missing}

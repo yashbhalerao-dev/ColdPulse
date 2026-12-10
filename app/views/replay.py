@@ -1,0 +1,63 @@
+"""Historical replay of SENSOR07 with the validation-selected v0.4 model. Causal: nothing after the replay time is shown or used."""
+from datetime import timedelta
+
+import pandas as pd
+import streamlit as st
+
+from coldpulse.app.forecast import build, predict
+from coldpulse.app.replay import assess, data_status, load_sensor, visible
+
+TARGET = "SENSOR07"
+THRESHOLDS = [2, 4, 6, 8, 10]
+
+st.title("ColdPulse — historical replay")
+st.warning("Historical replay of a public dataset (Zenodo 10.5281/zenodo.15130001), **not live monitoring**. "
+           "Thresholds are experimental settings, not safety limits. A door opening is a disturbance, not an excursion.")
+
+status = data_status(TARGET)
+if status["missing"]:
+    st.error("Dataset not found: " + ", ".join(status["missing"]) + ".\n\nRun from the repository root:\n\n"
+             "`python scripts/download_dataset.py --files Raw.zip experiment_actions.csv`")
+    st.info("The **Model results** and **Statistical evaluation** pages work without the dataset.")
+    st.stop()
+
+raw = st.cache_data(load_sensor)(status["sensor_file"])
+if raw.empty:
+    st.error(f"{status['sensor_file']} contains no readable temperature values.")
+    st.stop()
+start = raw.index[0].ceil("1min")
+total = int((raw.index[-1] - start).total_seconds() // 60)
+minute = st.slider("Minutes into the recording", 0, total, min(180, total))
+now = start + timedelta(minutes=minute)
+st.caption(f"Replay time: {now:%d %b %Y %H:%M} (only data up to this time is used)")
+
+c1, c2 = st.columns(2)
+limit = c1.selectbox("Threshold, °C (experimental)", THRESHOLDS, index=3)
+try:
+    with st.spinner("Training the v0.4 models on the training split (first start only, about 2 minutes)"):
+        bundle = st.cache_resource(build)()
+except Exception as err:  # data present but unusable: show the reason instead of a traceback
+    st.error(f"Could not train the forecast models: {err}")
+    st.stop()
+horizon = c2.selectbox("Forecast horizon, minutes", bundle["horizons"], index=bundle["horizons"].index(15))
+
+history = visible(raw, now)
+value, split = predict(bundle, now, horizon)
+r = assess(history, limit, forecast=lambda _: value)
+st.caption(f"Model: `{bundle['name']}` (lowest mean validation MAE, {bundle['val_mae']:.4f} °C). "
+           f"Data split at this time: {split or 'no forecast origin (start of recording, gap, or purge zone)'}.")
+if split == "train":
+    st.info("This time was used for training, so the forecast looks better here than on unseen data. "
+            "Use the last part of the recording (test split) for an honest impression.")
+
+word = {True: "Above threshold", False: "Within threshold", None: "No data"}
+fmt = lambda v: "—" if pd.isna(v) else f"{v:.2f} °C"
+a, b = st.columns(2)
+a.metric("Observed (1-min mean)", fmt(r["current"]))
+a.write(f"Observed: **{word[r['observed_breach']]}**")
+b.metric(f"Forecast, +{horizon} min", fmt(r["forecast"]))
+b.write(f"Forecast risk: **{word[r['forecast_risk']]}**")
+recent = history.tail(180).to_frame("Temperature (°C)")
+recent["Threshold (°C)"] = float(limit)
+st.line_chart(recent, y_label="°C")
+st.caption("Last 3 hours of 1-min means; minutes with fewer than 9 of 12 readings are left empty (never imputed).")

@@ -1,6 +1,6 @@
 # ColdPulse — Continuation Log (master handover)
 
-Last updated: 2026-12-10, v0.6 models connected.
+Last updated: 2026-12-10, v0.6 app COMPLETE (session 3).
 
 ## 0. Shared-session protocol (two Claude accounts work on this repo)
 1. Before any change: `list_commits` on `main`, then read this file and `PROJECT_STATUS.md`. Never overwrite or redo the other session's work; re-read a file right before replacing it.
@@ -8,7 +8,7 @@ Last updated: 2026-12-10, v0.6 models connected.
 3. Before stopping or near a usage limit: push all working changes and update both documents.
 
 ## NEXT ACTION
-Build the remaining app pages (6 planned in total; so far 1): start with a model-evaluation page showing the committed v0.4/v0.5 results (`reports/models`, `reports/evaluation`), no recomputed or invented numbers. Then add an AppTest under `tests/` (skip if data is absent) and run the full suite.
+v0.7 reliability: README rewrite (current status, app usage, full reproduction), end-to-end real-data checks, input validation review; then v0.8 (`.streamlit/config.toml`, demo scenario) and v0.9 (paper figures from committed tables, final docs, security review, checklist).
 
 ## 1. Objective and team rules
 Software-only research project, Team NeuroSquad (Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare; guide Prof. Gopal Deshmukh; VIT Pune).
@@ -16,17 +16,24 @@ Software-only research project, Team NeuroSquad (Yash Bhalerao, Aarti Jaiswal, L
 Rules: never fabricate results, citations, sensor mappings or events; imputed values are never observations; door opening is a disturbance, not an excursion; thresholds 2/4/6/8/10 degC are EXPERIMENTAL; no ZIP deliverables; push to `main`; dataset stays in branch `dataset-cache`; simple English/Hinglish, PowerShell commands.
 
 ## 2. Progress
-v0.1 audit, v0.2 preprocessing, v0.3 physics, v0.4 models, v0.5 evaluation: DONE (reports in `docs/` and `reports/`). v0.6 app: IN PROGRESS. v0.7 reliability (end-to-end tests, input validation, error handling, README), v0.8 deployment (`.streamlit/config.toml`, demo scenario, local fallback; team deploys with own Streamlit Cloud login), v0.9 polish (docs, security review, checklist): PENDING.
+v0.1 audit, v0.2 preprocessing, v0.3 physics, v0.4 models, v0.5 evaluation, v0.6 app: DONE (reports in `docs/` and `reports/`). v0.7 reliability (end-to-end tests, input validation, error handling, README), v0.8 deployment (`.streamlit/config.toml`, demo scenario, local fallback; team deploys with own Streamlit Cloud login), v0.9 polish (docs, security review, checklist): PENDING.
 
-v0.6 files: `src/coldpulse/app/replay.py` (causal replay, observed breach and forecast risk separate), `app/forecast.py` in the same package (v0.4 families), `app/streamlit_app.py` (one page, SENSOR07), `tests/test_replay.py`, `tests/test_forecast.py`; `streamlit` in requirements.
+v0.6 app (4 pages, `st.navigation` in `app/streamlit_app.py`; page paths are RELATIVE to `app/`, an absolute Path fails):
+- `app/views/replay.py`: SENSOR07 causal replay, validation-selected model, clear errors if data or training fails, threshold line, NaN shown as "—".
+- `app/views/model_results.py`: v0.4 test MAE by horizon/slice/sensor (chart + table), validation selection, ablations, resolution, hyper-parameters, feature gain.
+- `app/views/evaluation.py`: v0.5 bootstrap CI chart (Altair), alarms, rolling-origin, sensitivity, door phase, largest errors.
+- `app/views/about.py`: question, data citation, pipeline, findings, limitations.
+- `src/coldpulse/app/results.py`: parses the COMMITTED markdown tables (`reports/models/MODEL_RESULTS.md`, `reports/evaluation/EVALUATION_RESULTS.md`); no recomputation. `replay.data_status()` finds files case-insensitively.
+- Tests: `tests/test_results.py` (3), `tests/test_app.py` (7 incl. 1 real-data replay test, skipped without data, about 100 s).
+- Decision: 4 pages instead of the earlier "6 planned" (no overlap, no scope expansion). `streamlit>=1.40` (needs `st.navigation`).
 
-Commits: v0.5 `411099c`, `02e90f4`; v0.6 `1b36ca1`, `5dc2f1b`, then the commit that carries this log (see `list_commits`).
+Commits: v0.5 `411099c`, `02e90f4`; v0.6 `1b36ca1`, `5dc2f1b`, `a6f3941`, then the commit carrying this log (see `list_commits`).
 
-## 3. Latest verification (2026-12-10, real data)
-- Model picked on validation only: `pgrl_newton` (mean val MAE over horizons 0.1672).
-- SENSOR07 test, 15 min, n=2569: model MAE 0.224, persistence 0.271 (matches v0.4 report).
-- AppTest: no exceptions; test-split replay shows a forecast. 4 app tests pass. The older 70 tests were last run at v0.5.
-- Errors met: missing `experiment_actions.csv` stops model loading (the app's download command now includes it); download tokens expire, so list the folder again.
+## 3. Latest verification (2026-12-10, session 3, real data from `dataset-cache`, md5 ok)
+- Full suite: **84 passed** (`PYTHONPATH=src pytest`, 106 s; includes real-data replay AppTest). Sandbox: pandas 3.0.6, streamlit 1.68, xgboost 3.4.1.
+- `build()` retrained: `pgrl_newton`, mean val MAE 0.1672 (same as session 2), 91 s.
+- `streamlit run app/streamlit_app.py` serves (health ok); entry point navigates to all 4 pages without exceptions.
+- Errors met and fixed: `st.Page` with an absolute path -> page not found; helper named `test_*` in `src` collected by pytest (renamed `long_test_mae`); download tokens expire after a few minutes (list the folder again right before `curl`).
 
 ## 4. Research results and decisions
 - Physics, test MAE SENSOR07 15 min door rows: persistence 0.851, Newton 0.851, door-forced 0.704.
