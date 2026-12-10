@@ -1,18 +1,17 @@
 # ColdPulse — Continuation Log (master handover)
 
-Last updated: 2026-12-10, v0.8 prepared, v0.9 next.
+Last updated: 2026-12-10, v0.9 release candidate (session 5).
 
 ## 0. Shared-session protocol (two Claude accounts work on this repo)
 1. Before any change: `list_commits` on `main`, then read this file and `PROJECT_STATUS.md`. Never overwrite or redo the other session's work; re-read a file right before replacing it.
 2. After EVERY meaningful step: push code together with this log (progress, files, tests, errors, decisions, next action). Nothing important stays only in chat or the sandbox.
 3. Before stopping or near a usage limit: push all working changes and update both documents.
 
-## NEXT ACTION (v0.9)
-1. Paper figures generated from the committed result tables (reuse the parser in `src/coldpulse/app/results.py`); no recomputed or invented numbers.
-2. Security review: no secrets or download tokens committed; check `.gitignore`.
-3. Final checklist; update `DEVELOPMENT_STATUS.md` and `NEXT_STEPS.md` (probably stale, not checked).
-4. Small: `load_sensor` on a corrupt CSV would show a traceback; wrap it in `app/views/replay.py`.
-Waiting on the team: deploy per `docs/DEPLOYMENT.md` and report any Cloud errors.
+## NEXT ACTION
+1. Team: deploy per `docs/DEPLOYMENT.md` and report Cloud errors (only blocker left; needs their Streamlit login).
+2. Optional reproducibility: `scripts/export_preds.py SENSOR07`, then `run_v05.py --part alarms|rolling|sensitivity` into a copy and compare with `scripts/check_reproduction.py` (not yet re-run).
+3. Figures are NOT committed (SVGs are 16-36 KB each, too large to push as text through the connector): team runs `python scripts/make_figures.py` and commits `reports/figures/paper_*.svg` with git.
+4. Then mark v1.0 in `PROJECT_STATUS.md` and `CHANGELOG.md`. No new features planned.
 
 ## 1. Objective and team rules
 Software-only research project, Team NeuroSquad (Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare; guide Prof. Gopal Deshmukh; VIT Pune).
@@ -20,15 +19,17 @@ Software-only research project, Team NeuroSquad (Yash Bhalerao, Aarti Jaiswal, L
 Rules: never fabricate results, citations, sensor mappings or events; imputed values are never observations; door opening is a disturbance, not an excursion; thresholds 2/4/6/8/10 degC are EXPERIMENTAL; no ZIP deliverables; push to `main`; dataset stays in branch `dataset-cache`; simple English/Hinglish, PowerShell commands.
 
 ## 2. Progress
-v0.1-v0.7 DONE. v0.8 prepared, not deployed. v0.9 PENDING.
+v0.1-v0.9 DONE except the actual Cloud deployment (team).
 - App: `app/streamlit_app.py` (`st.navigation`, page paths RELATIVE to `app/`), `app/views/{replay,model_results,evaluation,about}.py`, `src/coldpulse/app/{replay,forecast,results}.py`.
 - v0.7: `scripts/export_preds.py` (v0.5 needs it), README rewritten, overclaim fixed.
 - v0.8: `.streamlit/config.toml`, `docs/DEMO.md`, `docs/DEPLOYMENT.md`, download button on the replay page (`tests/test_download_button.py`).
+- v0.9 (session 5): `scripts/make_figures.py` -> `reports/figures/paper_{mae_by_horizon,bootstrap_15min,door_phase}.svg` (from committed tables only); `scripts/check_reproduction.py`; `docs/PAPER_EVIDENCE.md`; `docs/RELEASE_CHECKLIST.md` (security review); `tests/test_scripts.py`, `tests/test_real_data.py`; corrupt-CSV guard in `app/views/replay.py`; rolling-origin caption corrected in `app/views/evaluation.py`; `NEXT_STEPS.md` and `DEVELOPMENT_STATUS.md` reduced to pointers; README and CHANGELOG updated.
 
-Commits: v0.6 `1b36ca1`, `5dc2f1b`, `a6f3941`, `a29c589`; v0.7/0.8 `1d5bfb3`, `e41ee49`, then the commit carrying this log.
+Commits: v0.6 `1b36ca1`, `5dc2f1b`, `a6f3941`, `a29c589`; v0.7/0.8 `1d5bfb3`, `e41ee49`, `c5e1e84`; v0.9 = the commit carrying this log (see `list_commits`).
 
 ## 3. Latest verification
-- Full suite: **85 passed** (real data present, about 130 s).
+- Full suite: **88 passed** (session 5, real data present, 110 s; pandas 3.0.6, streamlit 1.68, xgboost 3.4.1).
+- v0.4 SENSOR07 re-run (`run_v04.py --targets SENSOR07` into /tmp) vs committed report: 202 numeric cells, 0 differ > 0.0015 (`check_reproduction.py`).
 - Downloader checked with local `file://` copies: md5 verified, 9 CSVs extracted. A real Zenodo download from the app is NOT tested (sandbox cannot reach Zenodo).
 - v0.5 bootstrap (40 rows) and phase table reproduced exactly. Alarms, rolling, sensitivity not re-run.
 - App model: `pgrl_newton`, chosen on validation (mean val MAE 0.1672).
@@ -36,8 +37,9 @@ Commits: v0.6 `1b36ca1`, `5dc2f1b`, `a6f3941`, `a29c589`; v0.7/0.8 `1d5bfb3`, `e
 ## 4. Research results and decisions
 - 15 min all rows SENSOR07: persistence 0.271, xgb_direct 0.268, xgb_delta 0.228, pgrl_newton 0.224, pgrl_door 0.241. Door rows 30 min: 1.204 -> 0.551-0.620. Physics door rows 15 min: persistence 0.851, Newton 0.851, door-forced 0.704.
 - Claims: `xgb_delta` and `pgrl_newton` beat persistence at 15 min (SENSOR07, 08); `pgrl_door` not established on SENSOR07 at 15 min; nothing established at 30 min over all rows. No consistent benefit of the physical prior. Door-forced base worse than Newton base (+0.017 [0.004, 0.031]).
+- Paper evidence map with allowed / forbidden claims: `docs/PAPER_EVIDENCE.md`. SENSOR08 30 min: `pgrl_newton` WORSE than `xgb_delta` (+0.022 [0.012, 0.033]).
 - Paper caution: the claim that door-STATE features cause the gain rests on the `*_noevents` ablation, which has no bootstrap interval.
-- Rolling origin consistent except first fold; 5 min door-time delay raises 30-min door MAE 0.551 -> 0.768; `1min_mean` best on validation (< 2 % margin).
+- Rolling origin: residual models win in most folds; exceptions = first fold (all rows: SENSOR07 15/30 min, SENSOR08 30 min) and SENSOR08 door rows 15 min in the last fold; 5 min door-time delay raises 30-min door MAE 0.551 -> 0.768; `1min_mean` best on validation (< 2 % margin).
 - Splits: train 7812, val 2554, test 2584 origins, purge 30+30 min; about 9 door openings in test.
 - Assumptions: right-labelled bins, valid if >= 75 % samples, no imputation; causal features; Tr constant over horizon; door Start/End meaning inferred; `lbl_out_of_room_inferred` is data-inferred.
 - SENSOR07/02/06/08 complete (156835 preprocessed rows; raw SENSOR07 156885); 03/05/09 short. One 9-day experiment; SENSOR02 test period 82 % out-of-room.

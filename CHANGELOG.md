@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.9.0] — release candidate
+### Added
+- `scripts/make_figures.py`: paper figures (`reports/figures/paper_*.svg`) drawn only from the committed result tables.
+- `scripts/check_reproduction.py`: cell-by-cell comparison of a re-run report with the committed one (v0.4 SENSOR07: 202 cells agree).
+- `docs/PAPER_EVIDENCE.md` (claims, evidence, what must not be claimed), `docs/RELEASE_CHECKLIST.md` (incl. security review).
+- Tests: figure script, reproduction checker, real-data split-size regression (88 total).
+### Fixed
+- Replay page explains a corrupt sensor CSV instead of showing a traceback.
+- Rolling-origin caption on the evaluation page stated the exceptions too broadly.
+
+## [0.6.0-0.8.0] — app, reliability, deployment preparation
+- Four-page Streamlit app (replay, committed v0.4 results, committed v0.5 evaluation, method); AppTests.
+- `scripts/export_preds.py` (v0.5 reproducible), README rewrite, `.streamlit/config.toml`, `docs/DEMO.md`, `docs/DEPLOYMENT.md`, verified-download button.
+
+## [0.4.0-0.5.0] — models and statistical evaluation
+- XGBoost and PGRL families, ablations, resolution experiment; block bootstrap, alarms, rolling origin, sensitivity, door-phase analysis.
+
 ## [0.3.0] — physics model (real-data results)
 ### Added
 - `coldpulse.physics`: Newton cooling with optional affine boundary and door-open forcing; closed form verified against `scipy` ODE integration;

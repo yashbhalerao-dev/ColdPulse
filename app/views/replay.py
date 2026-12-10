@@ -31,7 +31,11 @@ if status["missing"]:
     st.info("The **Model results** and **Statistical evaluation** pages work without the dataset.")
     st.stop()
 
-raw = st.cache_data(load_sensor)(status["sensor_file"])
+try:
+    raw = st.cache_data(load_sensor)(status["sensor_file"])
+except Exception as err:  # corrupt or unexpected CSV: explain instead of showing a traceback
+    st.error(f"Could not read {status['sensor_file']}: {err}. Delete data/raw/ and download the dataset again.")
+    st.stop()
 if raw.empty:
     st.error(f"{status['sensor_file']} contains no readable temperature values.")
     st.stop()

@@ -46,8 +46,7 @@ st.header("3. Rolling-origin folds")
 fold_sensor = st.radio("Sensor", ["SENSOR07", "SENSOR08"], horizontal=True, key="fold_sensor")
 folds = find(tables, f"{fold_sensor} (MAE")
 st.dataframe(folds, width="stretch", hide_index=True)
-st.caption("Train on all earlier days, test on one day, fixed hyper-parameters. The first fold (3714 training rows) is the exception "
-           "where persistence wins on all rows, a learning-curve effect.")
+st.caption("Train on all earlier days, test on one day, fixed hyper-parameters. Residual models beat persistence in most folds. Exceptions: the first fold (3714 training rows), where persistence wins on all rows for SENSOR07 at 15 and 30 min and SENSOR08 at 30 min, and SENSOR08 door rows at 15 min in the last fold (2 door openings).")
 
 st.header("4. Sensitivity (SENSOR07)")
 st.dataframe(find(tables, "4. Sensitivity"), width="stretch", hide_index=True)

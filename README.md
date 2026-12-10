@@ -28,6 +28,12 @@ python scripts/run_v03.py
 python scripts/run_v04.py
 python scripts/export_preds.py        # per-row predictions needed by v0.5
 foreach ($p in "bootstrap","alarms","rolling","sensitivity","phase") { python scripts/run_v05.py --part $p }
+python scripts/make_figures.py         # paper figures (SVG) from the committed tables only
+```
+To check a re-run against the committed numbers without overwriting them:
+```powershell
+python scripts/run_v04.py --targets SENSOR07 --out-dir regen/models --model-dir regen/m
+python scripts/check_reproduction.py regen/models/MODEL_RESULTS.md reports/models/MODEL_RESULTS.md
 ```
 
 ## What the evidence supports (one 9-day experiment)
@@ -36,7 +42,7 @@ foreach ($p in "bootstrap","alarms","rolling","sensitivity","phase") { python sc
 - The physical prior gives no consistent benefit over a residual model without it.
 - No claim of generalisation to other rooms. Temperature thresholds are experimental, not safety limits.
 
-Details: `reports/evaluation/EVALUATION_RESULTS.md`, `docs/MODEL_EVALUATION_REPORT.md`, `docs/RESEARCH_GAP.md`.
+Claim-by-claim evidence: `docs/PAPER_EVIDENCE.md`; figures: `reports/figures/paper_*.svg`. Details: `reports/evaluation/EVALUATION_RESULTS.md`, `docs/MODEL_EVALUATION_REPORT.md`, `docs/RESEARCH_GAP.md`.
 
 ## Layout
 ```
