@@ -6,6 +6,8 @@ import streamlit as st
 
 from coldpulse.app.forecast import build, predict
 from coldpulse.app.replay import assess, data_status, load_sensor, visible
+from coldpulse.config import repo_root
+from coldpulse.data.download import download_dataset
 
 TARGET = "SENSOR07"
 THRESHOLDS = [2, 4, 6, 8, 10]
@@ -18,6 +20,14 @@ status = data_status(TARGET)
 if status["missing"]:
     st.error("Dataset not found: " + ", ".join(status["missing"]) + ".\n\nRun from the repository root:\n\n"
              "`python scripts/download_dataset.py --files Raw.zip experiment_actions.csv`")
+    if st.button("Download dataset from Zenodo (md5-verified)"):
+        try:
+            with st.spinner("Downloading"):
+                download_dataset(repo_root() / "data" / "raw", ["Raw.zip", "experiment_actions.csv"])
+        except Exception as err:
+            st.error(f"Download failed: {err}")
+        else:
+            st.rerun()
     st.info("The **Model results** and **Statistical evaluation** pages work without the dataset.")
     st.stop()
 
