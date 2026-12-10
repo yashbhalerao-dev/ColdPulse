@@ -1,6 +1,6 @@
 # ColdPulse — Continuation Log (master handover)
 
-Last updated: 2026-12-10, v0.9 release candidate (session 5).
+Last updated: 2026-12-10, v1.0 code complete (session 5); deployment pending (team).
 
 ## 0. Shared-session protocol (two Claude accounts work on this repo)
 1. Before any change: `list_commits` on `main`, then read this file and `PROJECT_STATUS.md`. Never overwrite or redo the other session's work; re-read a file right before replacing it.
@@ -9,9 +9,8 @@ Last updated: 2026-12-10, v0.9 release candidate (session 5).
 
 ## NEXT ACTION
 1. Team: deploy per `docs/DEPLOYMENT.md` and report Cloud errors (only blocker left; needs their Streamlit login).
-2. Optional reproducibility: `scripts/export_preds.py SENSOR07`, then `run_v05.py --part alarms|rolling|sensitivity` into a copy and compare with `scripts/check_reproduction.py` (not yet re-run).
-3. Figures are NOT committed (SVGs are 16-36 KB each, too large to push as text through the connector): team runs `python scripts/make_figures.py` and commits `reports/figures/paper_*.svg` with git.
-4. Then mark v1.0 in `PROJECT_STATUS.md` and `CHANGELOG.md`. No new features planned.
+2. Figures are NOT committed (SVGs are 16-36 KB each, too large to push as text through the connector): team runs `python scripts/make_figures.py` and commits `reports/figures/paper_*.svg` with git.
+3. After a successful deployment, set v0.8 to done in `PROJECT_STATUS.md`. No new features planned; any further session should only fix reported bugs.
 
 ## 1. Objective and team rules
 Software-only research project, Team NeuroSquad (Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare; guide Prof. Gopal Deshmukh; VIT Pune).
@@ -25,13 +24,13 @@ v0.1-v0.9 DONE except the actual Cloud deployment (team).
 - v0.8: `.streamlit/config.toml`, `docs/DEMO.md`, `docs/DEPLOYMENT.md`, download button on the replay page (`tests/test_download_button.py`).
 - v0.9 (session 5): `scripts/make_figures.py` -> `reports/figures/paper_{mae_by_horizon,bootstrap_15min,door_phase}.svg` (from committed tables only); `scripts/check_reproduction.py`; `docs/PAPER_EVIDENCE.md`; `docs/RELEASE_CHECKLIST.md` (security review); `tests/test_scripts.py`, `tests/test_real_data.py`; corrupt-CSV guard in `app/views/replay.py`; rolling-origin caption corrected in `app/views/evaluation.py`; `NEXT_STEPS.md` and `DEVELOPMENT_STATUS.md` reduced to pointers; README and CHANGELOG updated.
 
-Commits: v0.6 `1b36ca1`, `5dc2f1b`, `a6f3941`, `a29c589`; v0.7/0.8 `1d5bfb3`, `e41ee49`, `c5e1e84`; v0.9 = the commit carrying this log (see `list_commits`).
+Commits: v0.6 `1b36ca1`, `5dc2f1b`, `a6f3941`, `a29c589`; v0.7/0.8 `1d5bfb3`, `e41ee49`, `c5e1e84`; v0.9 `046b20c`; v1.0 docs = the commit carrying this log (see `list_commits`).
 
 ## 3. Latest verification
 - Full suite: **88 passed** (session 5, real data present, 110 s; pandas 3.0.6, streamlit 1.68, xgboost 3.4.1).
 - v0.4 SENSOR07 re-run (`run_v04.py --targets SENSOR07` into /tmp) vs committed report: 202 numeric cells, 0 differ > 0.0015 (`check_reproduction.py`).
 - Downloader checked with local `file://` copies: md5 verified, 9 CSVs extracted. A real Zenodo download from the app is NOT tested (sandbox cannot reach Zenodo).
-- v0.5 bootstrap (40 rows) and phase table reproduced exactly. Alarms, rolling, sensitivity not re-run.
+- v0.5 bootstrap (40 rows) and phase table reproduced exactly (session 4). Session 5: `export_preds.py SENSOR07`, then `run_v05.py --part alarms|sensitivity|rolling --out-dir /tmp/ev` and `--report`: 349 numeric cells vs committed report, 0 differ > 0.0015. So every v0.4 (SENSOR07) and v0.5 table has now been re-run and matched.
 - App model: `pgrl_newton`, chosen on validation (mean val MAE 0.1672).
 
 ## 4. Research results and decisions

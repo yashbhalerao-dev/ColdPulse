@@ -23,7 +23,7 @@ Setting: one 9-day experiment in one cold room (Zenodo 10.5281/zenodo.15130001);
 ## Robustness and reproducibility
 - Rolling-origin folds (5 test days): residual models beat persistence in most folds. Exceptions: the first fold (3714 training rows), where persistence wins on all rows for SENSOR07 at 15 and 30 min and SENSOR08 at 30 min, and SENSOR08 door rows at 15 min in the last fold (2 door openings).
 - Door times known 5 min late raise SENSOR07 30-min disturbance MAE 0.551 → 0.768 (Sensitivity table): a real system needs an accurate door signal.
-- v0.4 SENSOR07 re-run in session 3 (2026-12-10) matched every compared cell of the committed report (202 cells, tolerance 0.0015, `scripts/check_reproduction.py`). v0.5 bootstrap and phase tables were reproduced exactly in session 4 (see `CONTINUATION_LOG.md`).
+- v0.4 SENSOR07 re-run in session 3 (2026-12-10) matched every compared cell of the committed report (202 cells, tolerance 0.0015, `scripts/check_reproduction.py`). v0.5 bootstrap and phase tables were reproduced exactly in session 4, and alarms, sensitivity and rolling-origin tables in session 5 (349 cells, 0 differences above 0.0015).
 
 ## Method facts for the paper
 Right-labelled 1-min means, a minute valid only with ≥ 75 % of its 5-s readings, no imputation; causal features only; chronological 60/20/20 split with 30-min purges (train 7812, validation 2554, test 2584 origins); hyper-parameters and model choice on validation only; paired block bootstrap with 120-min blocks and 2000 resamples. Details: `docs/MODEL_REPORT.md`, `docs/MODEL_EVALUATION_REPORT.md`, `docs/TECHNICAL_DECISIONS.md`.

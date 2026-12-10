@@ -1,10 +1,10 @@
-# Release checklist (v0.9, checked 2026-12-10)
+# Release checklist (v1.0, checked 2026-12-10)
 
 | Item | Status | How checked |
 |---|---|---|
 | Full test suite | pass, 88 tests | `PYTHONPATH=src pytest` with the real dataset present (includes real-data replay AppTest and split-size regression) |
 | Results not fabricated | yes | App pages and figures parse the committed reports (`src/coldpulse/app/results.py`); nothing recomputed |
-| Reproducibility | v0.4 SENSOR07 matched (202 cells, tol 0.0015); v0.5 bootstrap and phase matched | `scripts/check_reproduction.py`; see `CONTINUATION_LOG.md` |
+| Reproducibility | v0.4 SENSOR07 matched (202 cells, tol 0.0015); v0.5 bootstrap and phase matched; v0.5 alarms, sensitivity, rolling matched (349 cells) | `scripts/check_reproduction.py`; see `CONTINUATION_LOG.md` |
 | Claims match evidence | yes | `docs/PAPER_EVIDENCE.md`; app and README state no benefit of the physical prior |
 | App runs locally | yes | `streamlit run app/streamlit_app.py`; all 4 pages open; replay without data shows instructions and a download button |
 | Streamlit Cloud deployment | **not done** | Needs the team's Streamlit account (`docs/DEPLOYMENT.md`); a real Zenodo download from the app is untested |
