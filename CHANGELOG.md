@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.0] — code complete
+- Paper figures `reports/figures/paper_*.svg` committed; `make_figures.py` output is now byte-identical across runs (no embedded date); test checks committed figures against the tables; `.gitattributes` keeps SVGs LF.
+- `.gitignore`: `data/external/` (local copy of the dataset-cache branch).
+- Deployment check: headless app health `ok`, replay peak RAM about 410 MB.
+
 ## [0.9.0] — release candidate
 ### Added
 - `scripts/make_figures.py`: paper figures (`reports/figures/paper_*.svg`) drawn only from the committed result tables.

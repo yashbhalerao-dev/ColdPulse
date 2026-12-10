@@ -2,7 +2,7 @@
 
 Every claim below points to a committed table or figure. Numbers are copied from those files, not recomputed.
 Sources: `reports/models/MODEL_RESULTS.md` (v0.4, test split), `reports/evaluation/EVALUATION_RESULTS.md` (v0.5),
-figures `reports/figures/paper_*.svg`, created from the same tables by `python scripts/make_figures.py` (run it once after cloning).
+figures `reports/figures/paper_*.svg`, created from the same tables by `python scripts/make_figures.py` and committed (a test checks they still match the tables).
 Setting: one 9-day experiment in one cold room (Zenodo 10.5281/zenodo.15130001); test split = last 20 %, about 9 door openings.
 
 ## Claims the evidence supports

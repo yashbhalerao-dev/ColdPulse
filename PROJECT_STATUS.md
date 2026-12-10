@@ -6,5 +6,5 @@
 |---|---|---|---|---|---|---|---|---|
 | done | done | done | done | done | done | done | prepared, not deployed | done |
 
-Last verified: 88 tests pass with the real dataset; v0.4 SENSOR07 and all v0.5 tables re-run and matched cell by cell. Claims: `docs/PAPER_EVIDENCE.md`. Checklist: `docs/RELEASE_CHECKLIST.md`.
+Last verified (session 6): 88 tests pass with the real dataset; paper figures committed and checked by a test; app health check `ok`, replay peak RAM about 410 MB; v0.4 SENSOR07 and all v0.5 tables re-run and matched cell by cell. Claims: `docs/PAPER_EVIDENCE.md`. Checklist: `docs/RELEASE_CHECKLIST.md`.
 Details, latest commit and next action: `CONTINUATION_LOG.md`.

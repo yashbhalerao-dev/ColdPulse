@@ -7,6 +7,8 @@ Not yet tried on the Cloud.
 3. Keep viewer access restricted until the team and guide have decided about publication or a patent.
 4. Open the replay page and press **Download dataset from Zenodo**. The first model training takes about 2 minutes. If the server restarts, press the button again.
 
+Measured locally (session 6, real data, Linux, Python 3.13): replay page with model training peaks at about 410 MB RAM and takes about 120 s; `streamlit run` in headless mode answers `/_stcore/health` with `ok`.
+
 Local fallback for the demo (PowerShell):
 ```powershell
 pip install -r requirements.txt

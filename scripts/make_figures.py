@@ -42,7 +42,7 @@ def mae_by_horizon(long, out: Path, target="SENSOR07"):
     fig.text(0.5, -0.02, "persistence and physics_newton differ by at most 0.003 °C, so their lines overlap. "
              "Source: reports/models/MODEL_RESULTS.md (test split).", ha="center", fontsize=7)
     fig.tight_layout()
-    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(out, bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -64,7 +64,7 @@ def bootstrap_forest(tables, out: Path, horizon=15, slice_="all"):
     fig.text(0.5, -0.04, "95 % paired block-bootstrap intervals (120-min blocks). Blue = interval excludes 0. "
              "Source: reports/evaluation/EVALUATION_RESULTS.md.", ha="center", fontsize=7)
     fig.tight_layout()
-    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(out, bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -81,7 +81,7 @@ def door_phase(tables, out: Path):
     ax.legend(fontsize=7, frameon=False)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(out, bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
 
 
