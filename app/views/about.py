@@ -1,5 +1,8 @@
 """Method, data provenance and limitations (text summarised from the committed docs)."""
 import streamlit as st
+from app.theme import inject_theme
+
+inject_theme()
 
 from coldpulse.config import repo_root
 

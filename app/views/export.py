@@ -3,6 +3,9 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+from app.theme import inject_theme
+
+inject_theme()
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))

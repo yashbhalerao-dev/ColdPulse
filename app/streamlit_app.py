@@ -1,7 +1,22 @@
 """ColdPulse app entry point: `streamlit run app/streamlit_app.py` (run from the repository root)."""
 import streamlit as st
+from theme import inject_theme
 
 st.set_page_config(page_title="ColdPulse", page_icon="❄️", layout="wide")
+inject_theme()
+with st.sidebar:
+    st.markdown(
+        """
+        <div class="cp-brand">
+          <div class="cp-brand-mark">CP</div>
+          <div>
+            <div class="cp-brand-name">ColdPulse</div>
+            <div class="cp-brand-sub">Research Console</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 # Page paths are relative to this file's folder (Streamlit resolves them against the main script).
 st.navigation([
     st.Page("views/overview.py", title="Overview"),

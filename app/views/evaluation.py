@@ -1,6 +1,9 @@
 """Committed v0.5 statistical evaluation. Every number comes from reports/evaluation/EVALUATION_RESULTS.md."""
 import altair as alt
 import streamlit as st
+from app.theme import inject_theme
+
+inject_theme()
 
 from coldpulse.app.results import EVAL_REPORT, find, load_report, parse_ci
 

@@ -1,5 +1,8 @@
 """Committed v0.4 model results. Every number comes from reports/models/MODEL_RESULTS.md; nothing is recomputed."""
 import streamlit as st
+from app.theme import inject_theme
+
+inject_theme()
 
 import altair as alt
 

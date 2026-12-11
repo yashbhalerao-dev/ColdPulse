@@ -4,6 +4,9 @@ from datetime import timedelta
 
 import pandas as pd
 import streamlit as st
+from app.theme import inject_theme
+
+inject_theme()
 
 from coldpulse.app.alerts_db import clear_alerts, connect, load_alerts, save_alert
 from coldpulse.app.forecast import build, predict
