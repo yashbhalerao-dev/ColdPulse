@@ -22,7 +22,7 @@ The data set was collected and described by Henrichs et al. [1], with the associ
 
 Newton's law of cooling has been used for real-time temperature prediction in a cold supply chain [4], so a physical base alone is not new; any novelty here is limited to the residual-learning comparison on this data set under the stated protocol. For cold-storage temperature management, hybrids of computational fluid dynamics and machine learning have been reported [5]; they differ in using simulated training data.
 
-Residual modelling, in which a learned model predicts the error of a physics-based model, is described as a common way to correct imperfect physical models in physics-guided machine learning, for example for lake temperature [6]. Gradient-boosted trees are implemented in XGBoost [7]. Uncertainty for dependent time series needs care because ordinary exchangeability assumptions fail [9]; we therefore use a block bootstrap [8] and do not claim calibrated prediction intervals.
+Residual modelling, in which a learned model predicts the error of a physics-based model, is described as a common way to correct imperfect physical models in physics-guided machine learning, for example for lake temperature [6]. Gradient-boosted trees are implemented in XGBoost [7]. For dependent time series, ordinary exchangeability assumptions need care when estimating uncertainty [9]; we therefore use a block bootstrap [8] and do not claim calibrated prediction intervals.
 
 | Work | Task / scope | Relation to this paper |
 |---|---|---|
@@ -53,7 +53,7 @@ We do not claim to be first. The bounded gap is an evaluation, on this public da
 | SENSOR01 | 155,869 | movable; not a target |
 | SENSOR02 | 156,835 | movable crate; secondary target |
 | SENSOR03 | 84,444 | fixed; excluded (coverage) |
-| SENSOR04 | 151,168 | fixed; reference candidate, not a target |
+| SENSOR04 | 151,168 | fixed; not used as target or reference |
 | SENSOR05 | 31,101 | fixed; excluded (coverage) |
 | SENSOR06 | 156,835 | fixed; reference sensor |
 | SENSOR07 | 156,835 | fixed; **primary target** |

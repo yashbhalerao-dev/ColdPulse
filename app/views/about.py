@@ -17,7 +17,8 @@ actions from the experiment log. Primary target SENSOR07 (fixed), comparison SEN
 1. Audit of the raw logger files (coverage, gaps, intervals, md5-verified download).
 2. Right-labelled 1-min means built from the raw readings; a minute with < 75 % of its readings is missing, never imputed.
 3. Causal features only (lags, rolling statistics, reference sensors, door state at or before the forecast origin).
-4. Chronological 60/20/20 split with a 30-min purge on both sides of every origin (train 7812, validation 2554, test 2584 origins).
+4. Chronological 60/20/20 split; an origin is kept only if its 30-min look-back and 30-min horizon lie inside its split, so there is a
+   60-min gap at each split boundary (train 7812, validation 2554, test 2584 origins).
 5. Models: persistence; Newton-cooling physics (with and without a door-open forcing term); XGBoost on the temperature (`xgb_direct`);
    XGBoost on the change from persistence (`xgb_delta`); physics base + XGBoost residual (`pgrl_newton`, `pgrl_door`).
    Parameters fitted on train, hyper-parameters and model choice on validation only, test used once for reporting.
