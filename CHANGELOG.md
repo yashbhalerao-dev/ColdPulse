@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1] — session 11 (manuscript and figures)
+- `scripts/make_data_figures.py`: Figures 2-4 (`reports/figures/paper_fig{2_sensor_coverage,3_target_timeline,4_pred_vs_actual}.svg`), deterministic, checked by test when data is present.
+- `paper/MANUSCRIPT.md` draft v1.1: author block, Figures 2-4, exploratory interval result (Table 6, matches `INTERVAL_RESULTS.md`, tested), limitation on intervals, figure status; [9] wording restored to the source ("cease to hold").
+- `paper/REFERENCES.md`: [3] and [9] verified on publisher/PMLR pages; [2] and [4] existence only.
+- Sensor layout map NOT drawn (no verified positions, no permission to reuse the authors' sketch).
+
 ## [2.0.0] — session 10
 ### Added
 - Split-conformal prediction intervals (experimental) with measured test coverage: `src/coldpulse/uncertainty/conformal.py`, `scripts/run_intervals.py`, `reports/uncertainty/INTERVAL_RESULTS.md`, page "Prediction intervals (v2.0)". Result: under-coverage, reported as a negative finding.

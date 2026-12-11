@@ -17,8 +17,8 @@ v1.0.1 done and v1.1 code complete. Full suite: 98 tests pass on real data (abou
 Optional items: SHAP, prediction intervals, SQLite alert history, consolidated report. The report ZIP exists; the rest were NOT added: no new experiments, and intervals would need coverage evaluation (v2.0 item 2).
 
 ## Next session
-1. Missing paper figures 2-4 (sensor layout, target timeline with doors, predicted vs actual) from saved outputs, with a test like `tests/test_scripts.py`.
-2. Manuscript finishing: author block, re-verify references [2], [3], [4], [9], template, similarity check.
+1. (Done in session 11) Paper figures 2-4 and manuscript draft v1.1; the sensor layout map is intentionally not drawn.
+2. Team: author order/contacts, re-verify references [2] and [4] in a browser, venue template, similarity check, systematic literature search.
 3. Release archive and tag (CONTINUATION_LOG session 7 item 5).
 4. Team: Streamlit Cloud deployment after acceptance; then mark v0.8 done.
 5. Only fix reported bugs; do not start v2.0.

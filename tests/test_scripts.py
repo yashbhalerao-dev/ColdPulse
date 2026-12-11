@@ -44,3 +44,29 @@ def test_reproduction_check_flags_only_real_differences():
     checked, problems = compare(REF.replace("0.300", "0.305"), REF, 0.0015)
     assert checked == 4 and len(problems) == 1 and "0.305" in problems[0]
     assert compare(REF.replace("0.300", "0.301"), REF, 0.0015)[1] == []  # rounding noise is tolerated
+
+
+def test_manuscript_figures_exist_and_interval_table_matches_report():
+    ms = (ROOT / "paper" / "MANUSCRIPT.md").read_text(encoding="utf-8")
+    for rel in re.findall(r"\]\((\.\./reports/figures/[^)]+|figures/[^)]+)\)", ms):
+        assert (ROOT / "paper" / rel).resolve().exists(), rel
+    rep = (ROOT / "reports" / "uncertainty" / "INTERVAL_RESULTS.md").read_text(encoding="utf-8").split("## xgb_delta")[0]
+    for h, hw, cov_all, cov_dist in [(5, "0.175", "0.720", "0.542"), (15, "0.418", "0.870", "0.633"), (30, "0.638", "0.834", "0.713")]:
+        assert f"| {h} | {hw} | {cov_all} | {cov_dist} |" in ms  # Table 6 text
+        assert f"| {h} | all |" in rep and cov_all in rep and cov_dist in rep  # same numbers in the committed report
+
+
+def test_data_figures_are_reproducible_when_data_is_present(tmp_path):
+    import pytest
+
+    from coldpulse.app.replay import data_status
+
+    if data_status()["missing"] or not (ROOT / "reports" / "models" / "parts" / "preds_SENSOR07.csv.gz").is_file():
+        pytest.skip("needs the dataset and export_preds.py SENSOR07")
+    assert _load("make_data_figures").main(tmp_path) == 0
+    for p in tmp_path.glob("*.svg"):
+        committed = ROOT / "reports" / "figures" / p.name
+        assert committed.exists(), p.name
+        old, new = (x.read_text(encoding="utf-8").replace("\r\n", "\n") for x in (committed, p))
+        if re.search(r"Matplotlib v([\d.]+)", new).group(0) in old:
+            assert old == new, p.name

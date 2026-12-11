@@ -1,8 +1,8 @@
 # Physics-Guided Residual Learning for Multi-Horizon Temperature Forecasting under Disturbance Events in a Cold Storage Environment
 
-**Team NeuroSquad** [author names, affiliations and supervisor to be completed by the team before submission]
+**Team NeuroSquad:** Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare. **Supervisor:** Prof. Gopal Deshmukh. **Affiliation:** Vishwakarma Institute of Technology (VIT), Pune, India. *(Names, affiliation and supervisor are taken from the project README; the team confirms author order, e-mail addresses and ORCIDs before submission.)*
 
-*Draft v1.0 (2026-12-11). Every number below is copied from a committed result file (`reports/models/MODEL_RESULTS.md`, `reports/models/RMSE_RESULTS.md`, `reports/evaluation/EVALUATION_RESULTS.md`, `docs/DATA_QUALITY_REPORT.md`). Claim limits: `docs/PAPER_EVIDENCE.md`. Reference verification status: `paper/REFERENCES.md`. Convert to the target venue's template (blueprint section 14) before submission.*
+*Draft v1.1 (2026-12-12; figures 2-4 and prediction-interval result added). Every number below is copied from a committed result file (`reports/models/MODEL_RESULTS.md`, `reports/models/RMSE_RESULTS.md`, `reports/evaluation/EVALUATION_RESULTS.md`, `docs/DATA_QUALITY_REPORT.md`). Claim limits: `docs/PAPER_EVIDENCE.md`. Reference verification status: `paper/REFERENCES.md`. Convert to the target venue's template (blueprint section 14) before submission.*
 
 ## Abstract
 
@@ -22,7 +22,7 @@ The data set was collected and described by Henrichs et al. [1], with the associ
 
 Newton's law of cooling has been used for real-time temperature prediction in a cold supply chain [4], so a physical base alone is not new; any novelty here is limited to the residual-learning comparison on this data set under the stated protocol. For cold-storage temperature management, hybrids of computational fluid dynamics and machine learning have been reported [5]; they differ in using simulated training data.
 
-Residual modelling, in which a learned model predicts the error of a physics-based model, is described as a common way to correct imperfect physical models in physics-guided machine learning, for example for lake temperature [6]. Gradient-boosted trees are implemented in XGBoost [7]. For dependent time series, ordinary exchangeability assumptions need care when estimating uncertainty [9]; we therefore use a block bootstrap [8] and do not claim calibrated prediction intervals.
+Residual modelling, in which a learned model predicts the error of a physics-based model, is described as a common way to correct imperfect physical models in physics-guided machine learning, for example for lake temperature [6]. Gradient-boosted trees are implemented in XGBoost [7]. For time series, the exchangeability assumption behind standard conformal prediction ceases to hold because of temporal correlation [9]; we therefore use a block bootstrap [8] and do not claim calibrated prediction intervals.
 
 | Work | Task / scope | Relation to this paper |
 |---|---|---|
@@ -67,6 +67,14 @@ We do not claim to be first. The bounded gap is an evaluation, on this public da
 | SENSOR07 (primary) | complete coverage, fixed position | room air temperature at one location; no product temperature is claimed |
 | SENSOR08 (comparison) | complete coverage, fixed position | second air location |
 | SENSOR02 (secondary) | complete coverage, movable | crate-top sensor; 82 % of test origins are data-inferred out of the room (sensor more than 5 °C above the room reference for 10 min), so it is analysed separately |
+
+![Figure 2. Sensor data coverage per hour.](../reports/figures/paper_fig2_sensor_coverage.svg)
+
+*Figure 2. Share of minutes with a reading, per sensor and hour (`scripts/make_data_figures.py`). SENSOR03, 05 and 09 start late and are excluded (Table 1). This figure replaces the sensor layout map: positions in the room are not verified in this repository, and the authors' sketch is not reused without permission.*
+
+![Figure 3. SENSOR07 timeline with door openings.](../reports/figures/paper_fig3_target_timeline.svg)
+
+*Figure 3. SENSOR07 1-min means with logged door-open periods (red). SENSOR07 has no missing minutes at this resolution; temperature rises follow door openings and decay over hours.*
 
 **Processing.** Raw 5-s readings are aggregated into right-labelled 1-min means: the value at t uses no later reading. A minute is valid only with at least 75 % of its readings; invalid minutes stay missing and nothing is interpolated. The 1-min mean was kept after a validation comparison with the 5-s and 1-min median inputs (mean validation MAE 0.1739, 0.1779 and 0.1760; differences under 2 %, not a conclusive result). Door state comes from the experiment action log; the Start/End semantics were inferred from its structure, which is a documented assumption. A door-disturbance row is an origin inside a logged door-open interval or within 15 min after it; this label is experimental. A real-data leakage check (features at origins before a cut are unchanged when later observations are removed) passed for all three resolutions.
 
@@ -160,6 +168,24 @@ On SENSOR08 the all-rows 15-min differences to persistence are -0.060 [-0.117, -
 
 **Threshold alarms (experimental).** For SENSOR07 an alarm is raised when the current value is at or below a threshold and the forecast for t+h exceeds it. The thresholds of 8 and 10 °C are experimental and are not safety limits. The test split holds 5 and 2 true events respectively; at 15 min the residual models detect 4 of 5 and 2 of 2 events, with median lead 12 and 13.5 min, while persistence detects none by construction. These counts are descriptive only and support no detection-rate or lead-time claim.
 
+**Predicted versus actual.**
+
+![Figure 4. Predicted versus actual, test split.](../reports/figures/paper_fig4_pred_vs_actual.svg)
+
+*Figure 4. SENSOR07, test split, 15-min horizon. Both forecasters follow the decay; after door openings both lag the rise, and PGRL overshoots at some events (e.g. around 10 Sep 13:00). A figure illustrates, it does not replace the tables.*
+
+**Exploratory prediction intervals.** Split-conformal 90 % intervals for PGRL (Newton base) on SENSOR07 were calibrated on the validation split and scored once on the test split (`reports/uncertainty/INTERVAL_RESULTS.md`, `scripts/run_intervals.py`). They under-cover:
+
+| h (min) | half-width (°C) | coverage, all rows | coverage, disturbance rows |
+|---|---|---|---|
+| 5 | 0.175 | 0.720 | 0.542 |
+| 10 | 0.297 | 0.834 | 0.540 |
+| 15 | 0.418 | 0.870 | 0.633 |
+| 20 | 0.529 | 0.856 | 0.646 |
+| 30 | 0.638 | 0.834 | 0.713 |
+
+*Table 6. Nominal coverage 0.90. Calibration residuals are dependent and mostly from quiet periods, so the fixed width is too narrow when doors open. We therefore make no claim of calibrated uncertainty.*
+
 ## 8. Discussion
 
 The measured improvement comes from the learned residual and its features, chiefly door state and a reference sensor, and not from the physical prior: a residual model with a persistence base is as good as the Newton-base PGRL within bootstrap noise. This is consistent with the thermal model collapsing to persistence on SENSOR07. The benefit is largest when something happens (door open or just closed) and absent or slightly negative in steady state at 30 min. Multi-step forecasting past 15 min over all rows gives no established gain. The single first-order exponential is only a rough description (the implied time constant of the door model grows from 9.9 min at 5 min to 48.8 min at 30 min), which makes a learned correction plausible but not guaranteed.
@@ -176,6 +202,7 @@ A deployed system would need a reliable door signal: shifting door times by 5 mi
 - The door-feature attribution rests on an ablation without a bootstrap interval.
 - Alarm tables rest on 5 and 2 events; the thresholds are experimental.
 - XGBoost results are deterministic for a fixed library version and single thread; small differences across versions or platforms are possible.
+- Prediction intervals are exploratory and under-cover (Table 6); an adaptive or block-aware method on a longer series is future work.
 - The related-work search is limited to the sources in `paper/REFERENCES.md`.
 
 ## 10. Conclusion and future work
@@ -188,4 +215,6 @@ Code, configurations and committed result tables are in the project repository; 
 
 ## Figures and tables status
 
-Committed: Figure 1 (`paper/figures/fig1_architecture.svg`); `reports/figures/paper_mae_by_horizon.svg`, `paper_door_phase.svg`, `paper_bootstrap_15min.svg` (generated from the tables by `scripts/make_figures.py`). **Not yet produced** from the blueprint's must-have list: sensor layout map (needs reuse permission for the data set authors' sketch or a redraw with attribution), example target timeline with door annotations and gaps, predicted-versus-actual on the test interval, and a replay or warning illustration (only if warning logic is validated). Tables for features, splits, model comparison, sensor coverage and target selection are Tables 1 to 5 above; the event-level warning table is limited to the descriptive counts in Section 7.
+Committed: Figure 1 (`paper/figures/fig1_architecture.svg`); Figures 2-4 (`reports/figures/paper_fig2_sensor_coverage.svg`, `paper_fig3_target_timeline.svg`, `paper_fig4_pred_vs_actual.svg`, from `scripts/make_data_figures.py`, which needs the data set and `export_preds.py SENSOR07`); result figures `paper_mae_by_horizon.svg`, `paper_door_phase.svg`, `paper_bootstrap_15min.svg` (from the committed tables by `scripts/make_figures.py`). Tables 1-6 are in the text.
+**Not produced, by decision:** a sensor layout map (no verified positions, no reuse permission for the authors' sketch; Figure 2 is used instead) and a replay/warning illustration (warning logic is not validated as a warning system; alarm tables are descriptive).
+**Before submission (team):** author order and contact details, venue template, final citation style, similarity check, systematic literature search (master guide section 22).

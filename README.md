@@ -5,7 +5,7 @@ Research project: 5-30 minute temperature forecasting in a cold-storage room und
 **Team NeuroSquad**: Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | Vishwakarma Institute of Technology (VIT), Pune
 
-> **Version 2.0.0.** Software scope complete and tested (101 tests). Not deployed. Software-only: published historical data and replay, **not** live IoT monitoring, and **not** a food-safety or pharmaceutical validation system.
+> **Version 2.0.1.** Software scope complete and tested (101 tests). Not deployed. Software-only: published historical data and replay, **not** live IoT monitoring, and **not** a food-safety or pharmaceutical validation system.
 
 ## Status
 | Area | Status |
@@ -14,8 +14,9 @@ Research project: 5-30 minute temperature forecasting in a cold-storage room und
 | Streamlit app, 9 pages (v0.6-v1.1) | done |
 | Bug-fix release (v1.0.1), all modules (v1.1) | done |
 | v2.0: prediction intervals (experimental), local SQLite alert history | done; intervals **under-cover** (see below) |
-| Paper figures: architecture (Fig. 1) and three result figures | committed |
-| Paper figures 2-4, manuscript finishing, release archive | pending |
+| Paper figures: architecture (Fig. 1), data figures 2-4, three result figures | committed (Fig. 2 shows sensor coverage instead of a layout map: positions are not verified) |
+| Manuscript draft v1.1 (abstract to conclusion, Tables 1-6, Figures 1-4, references) | finished as a draft; team must confirm author order/contacts, venue template, similarity check, literature search; references [2] and [4] to re-verify in a browser |
+| Release archive | pending |
 | Streamlit Cloud deployment | pending, needs the team's login |
 | v2.0 directions needing new data or hardware | documented in `docs/ROADMAP.md`, not implemented |
 
@@ -78,6 +79,7 @@ python scripts/export_preds.py
 foreach ($p in "bootstrap","alarms","rolling","sensitivity","phase") { python scripts/run_v05.py --part $p }
 python scripts/make_paper_tables.py     # MAE and RMSE tables
 python scripts/make_figures.py          # paper figures (SVG) from the committed tables only
+python scripts/make_data_figures.py     # paper figures 2-4 (needs dataset and export_preds.py)
 python scripts/run_intervals.py         # v2.0 interval experiment
 ```
 Check a re-run against the committed numbers without overwriting them:
@@ -98,7 +100,7 @@ python scripts/check_reproduction.py regen/models/MODEL_RESULTS.md reports/model
 - **v1.x (done):** bug fixes, eight product modules, reproducibility, documentation.
 - **v2.0 (software part done):** prediction intervals (experimental, under-cover), SQLite alert history.
 - **Future, needs resources not in this repo:** additional datasets and multi-room/site generalisation (licensed data, fresh audits), product-specific thermal models (measurements), adaptive/blocked conformal intervals on longer series, separately validated live IoT, new methods or targets with new experiments and manuscript. These are directions, not promises.
-- **Pending housekeeping:** paper figures 2-4, manuscript finishing (author block, reference re-verification, venue template), release archive, team Streamlit deployment.
+- **Pending housekeeping:** team items for the manuscript (author order and contacts, venue template, similarity check, systematic literature search, re-verify references [2] and [4]), release archive, team Streamlit deployment.
 
 Full priorities and dependencies: `docs/ROADMAP.md`.
 

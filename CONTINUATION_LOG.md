@@ -8,10 +8,17 @@ Last updated: 2026-12-12, session 10: v2.0.0 (prediction intervals experiment + 
 3. Before stopping or near a usage limit: push all working changes and update both documents.
 
 ## NEXT ACTION (session 9; the older lists below are mostly done)
-1. Paper figures 2-4 and manuscript finishing (author block, verify refs [2],[3],[4],[9], venue template); release archive + tag `v1.0`/`v1.1`.
+1. Release archive + tag. Manuscript/figures done in session 11 except team items (see Session 11).
 2. Team: Streamlit Cloud deployment per `docs/DEPLOYMENT.md` only after acceptance; real Zenodo download from the Cloud is untested.
 3. Bug fixes only. Do not start v2.0 (`docs/ROADMAP.md`).
 4. Open question for the user: Replay play/pause was only tested through step logic, not by clicking in a browser.
+
+## Session 11 (2026-12-12) — manuscript and figures (no deployment, by instruction)
+- Figures 2-4 via `scripts/make_data_figures.py` (visually checked). Fig. 2 = sensor coverage instead of the layout map (not drawn: positions unverified; authors' sketch not reused).
+- Manuscript draft v1.1: author block from README (order to confirm), Figs 2-4, Table 6 intervals, limitation text, figure status. [9] wording restored: the PMLR abstract says exchangeability "cease[s] to hold" for time series (session 8 had softened it to "need care", which was weaker than the source).
+- References: [3], [9] verified; [2] (DOI redirects to IEEE Xplore 11217487) and [4] (ScienceDirect S0167923620302062) existence only: re-verify in a browser.
+- Tests: `test_scripts.py` checks manuscript figure links, Table 6 vs `INTERVAL_RESULTS.md`, and committed data figures.
+- NEXT: team manuscript items (README Status), release archive (session 7 item 5), deployment only when the user says so.
 
 ## Session 10 (2026-12-12) — done
 User asked for v2.0. Built only what is testable on existing data: conformal intervals (`scripts/run_intervals.py` after `export_preds.py SENSOR07`), intervals page, SQLite alert history, version 2.0.0, ROADMAP status. Not possible here: extra datasets, product thermal models, live IoT (documented). Open: adaptive conformal, figures 2-4, manuscript finishing (add intervals as a limitation/negative result only), release archive, team deployment.

@@ -7,5 +7,5 @@
 | done | done | done | done | done | done | done | prepared, not deployed (by instruction) | done | done | done |
 
 Last verified (session 9): 98 tests pass with the real dataset; all 8 pages render on real data; Forecast Lab equals committed MAE/RMSE tables.
-Left: paper figures 2-4, manuscript finishing, release archive, team deployment. v2.0 not started.
+Manuscript draft v1.1 and figures 1-4 committed (session 11). Left for the team: author order/contacts, venue template, similarity check, systematic literature search, re-verify references [2] and [4]; release archive; deployment.
 Claims: `docs/PAPER_EVIDENCE.md`. Roadmap: `docs/ROADMAP.md`. Details and next action: `CONTINUATION_LOG.md`.
