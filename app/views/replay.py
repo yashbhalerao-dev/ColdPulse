@@ -1,4 +1,5 @@
 """Historical replay of SENSOR07 with the validation-selected v0.4 model. Causal: nothing after the replay time is shown or used."""
+import time
 from datetime import timedelta
 
 import pandas as pd
@@ -41,7 +42,21 @@ if raw.empty:
     st.stop()
 start = raw.index[0].ceil("1min")
 total = int((raw.index[-1] - start).total_seconds() // 60)
-minute = st.slider("Minutes into the recording", 0, total, min(180, total))
+st.session_state.setdefault("minute", min(180, total))
+step = st.radio("Step size, minutes", [1, 5, 15], index=1, horizontal=True)
+
+
+def move(delta):
+    st.session_state["minute"] = max(0, min(total, st.session_state["minute"] + delta))
+
+
+if st.session_state.pop("advance", False):
+    move(step)
+back, forward, play = st.columns(3)
+back.button("Step back", on_click=move, args=(-step,))
+forward.button("Step forward", on_click=move, args=(step,))
+playing = play.toggle("Play (switch off to pause)")
+minute = st.slider("Minutes into the recording", 0, total, key="minute")
 now = start + timedelta(minutes=minute)
 st.caption(f"Replay time: {now:%d %b %Y %H:%M} (only data up to this time is used)")
 
@@ -75,3 +90,23 @@ recent = history.tail(180).to_frame("Temperature (°C)")
 recent["Threshold (°C)"] = float(limit)
 st.line_chart(recent, y_label="°C")
 st.caption("Last 3 hours of 1-min means; minutes with fewer than 9 of 12 readings are left empty (never imputed).")
+
+alerts = st.session_state.setdefault("alerts", {})
+if r["observed_breach"] or r["forecast_risk"]:
+    alerts[(now, limit, horizon)] = {
+        "time": now, "threshold_c": limit, "horizon_min": horizon, "observed_c": r["current"],
+        "forecast_c": r["forecast"], "state": "Above threshold" if r["observed_breach"] else "Forecast above threshold"}
+st.subheader("Alert history")
+st.caption("Only replay times you have visited in this session, up to the current replay time.")
+shown = [a for a in alerts.values() if a["time"] <= now]
+if shown:
+    table = pd.DataFrame(shown).sort_values("time")
+    st.dataframe(table, hide_index=True)
+    st.download_button("Download alert history CSV", table.to_csv(index=False), "alert_history.csv", "text/csv")
+else:
+    st.write("No alerts so far.")
+
+if playing and minute < total:
+    time.sleep(1)
+    st.session_state["advance"] = True
+    st.rerun()
