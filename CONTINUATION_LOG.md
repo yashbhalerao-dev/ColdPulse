@@ -1,6 +1,6 @@
 # ColdPulse — Continuation Log (master handover)
 
-Last updated: 2026-12-12, session 9: **v1.0.1 done, v1.1.0 code complete**; 98 tests pass on real data; all pages checked on real data. Streamlit Cloud deployment is deliberately still NOT done (user instruction). Do not start v2.0.
+Last updated: 2026-12-12, session 10: v2.0.0 (prediction intervals experiment + SQLite alert history; interval coverage is BELOW nominal, reported as negative finding; no new datasets/IoT possible without data/hardware). Session 9: **v1.0.1 done, v1.1.0 code complete**; 98 tests pass on real data; all pages checked on real data. Streamlit Cloud deployment is deliberately still NOT done (user instruction). Do not start v2.0.
 
 ## 0. Shared-session protocol (two Claude accounts work on this repo)
 1. Before any change: `list_commits` on `main`, then read this file and `PROJECT_STATUS.md`. Never overwrite or redo the other session's work; re-read a file right before replacing it.
@@ -12,6 +12,9 @@ Last updated: 2026-12-12, session 9: **v1.0.1 done, v1.1.0 code complete**; 98 t
 2. Team: Streamlit Cloud deployment per `docs/DEPLOYMENT.md` only after acceptance; real Zenodo download from the Cloud is untested.
 3. Bug fixes only. Do not start v2.0 (`docs/ROADMAP.md`).
 4. Open question for the user: Replay play/pause was only tested through step logic, not by clicking in a browser.
+
+## Session 10 (2026-12-12) — done
+User asked for v2.0. Built only what is testable on existing data: conformal intervals (`scripts/run_intervals.py` after `export_preds.py SENSOR07`), intervals page, SQLite alert history, version 2.0.0, ROADMAP status. Not possible here: extra datasets, product thermal models, live IoT (documented). Open: adaptive conformal, figures 2-4, manuscript finishing (add intervals as a limitation/negative result only), release archive, team deployment.
 
 ## Session 9 (2026-12-11/12) — done
 - User error "sklearn needs to be installed": `scikit-learn` was undeclared (`54ce175`). Tell users `python -m pip install -r requirements.txt`; `pip install sklearn` is the wrong package.

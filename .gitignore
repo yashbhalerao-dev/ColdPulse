@@ -50,3 +50,4 @@ reports/evaluation/*.svg
 
 # Local dataset cache copied from the dataset-cache branch (never commit to main)
 data/external/
+data/alerts.sqlite

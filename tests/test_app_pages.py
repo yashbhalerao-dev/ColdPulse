@@ -14,7 +14,7 @@ VIEWS = ROOT / "app" / "views"
 HAS_DATA = not data_status()["missing"]
 PREDS = ROOT / "reports" / "models" / "parts" / "preds_SENSOR07.csv.gz"
 PAGES = ["overview.py", "data_explorer.py", "forecast_lab.py", "replay.py", "model_results.py",
-         "evaluation.py", "about.py", "export.py"]
+         "evaluation.py", "intervals.py", "about.py", "export.py"]
 
 
 def test_navigation_lists_every_view():

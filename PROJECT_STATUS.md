@@ -1,6 +1,6 @@
 # Project Status
 
-**ColdPulse v1.1.0 — code complete, tested, NOT deployed. Overall: about 98 %.**
+**ColdPulse v2.0.0 — software scope complete, tested, NOT deployed. Overall: about 98 %.** v2.0 directions that need new data or hardware are documented in `docs/ROADMAP.md`, not implemented.
 
 | v0.1 audit | v0.2 preprocessing | v0.3 physics | v0.4 models | v0.5 evaluation | v0.6 app | v0.7 testing | v0.8 deployment | v0.9 release | v1.0.1 fixes | v1.1 modules |
 |---|---|---|---|---|---|---|---|---|---|---|

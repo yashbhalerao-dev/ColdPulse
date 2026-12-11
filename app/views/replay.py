@@ -5,6 +5,7 @@ from datetime import timedelta
 import pandas as pd
 import streamlit as st
 
+from coldpulse.app.alerts_db import clear_alerts, connect, load_alerts, save_alert
 from coldpulse.app.forecast import build, predict
 from coldpulse.app.replay import assess, data_status, load_sensor, visible
 from coldpulse.config import repo_root
@@ -96,6 +97,8 @@ if r["observed_breach"] or r["forecast_risk"]:
     alerts[(now, limit, horizon)] = {
         "time": now, "threshold_c": limit, "horizon_min": horizon, "observed_c": r["current"],
         "forecast_c": r["forecast"], "state": "Above threshold" if r["observed_breach"] else "Forecast above threshold"}
+    if st.session_state.get("save_db"):
+        save_alert(connect(repo_root() / "data" / "alerts.sqlite"), alerts[(now, limit, horizon)])
 st.subheader("Alert history")
 st.caption("Only replay times you have visited in this session, up to the current replay time.")
 shown = [a for a in alerts.values() if a["time"] <= now]
@@ -105,6 +108,15 @@ if shown:
     st.download_button("Download alert history CSV", table.to_csv(index=False), "alert_history.csv", "text/csv")
 else:
     st.write("No alerts so far.")
+with st.expander("Saved alert history (local SQLite file, optional)"):
+    st.checkbox("Save alerts of this replay to data/alerts.sqlite", key="save_db")
+    con = connect(repo_root() / "data" / "alerts.sqlite")
+    saved = load_alerts(con)
+    st.dataframe(saved, hide_index=True)
+    if len(saved) and st.button("Clear saved alerts"):
+        clear_alerts(con)
+        st.rerun()
+    st.caption("Replay alerts from a historical dataset on this machine only; not live alarms.")
 
 if playing and minute < total:
     time.sleep(1)

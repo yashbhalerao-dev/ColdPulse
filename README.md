@@ -5,7 +5,7 @@ Research project: 5-30 minute temperature forecasting in a cold-storage room und
 **Team NeuroSquad**: Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | Vishwakarma Institute of Technology (VIT), Pune
 
-> Version 1.1.0 (code complete, not deployed). Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
+> Version 2.0.0 (software scope complete, not deployed; data/hardware-dependent directions documented, not implemented). Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
 
 ## Run the app (Windows PowerShell, Python 3.11 or newer)
 ```powershell
@@ -36,7 +36,8 @@ Newton's law of cooling gives a physical base forecast; XGBoost predicts the bas
 | Methodology and limitations | method, attribution, limits |
 | Export | ZIP of committed reports, figures, manuscript draft and SHA-256 checksums |
 
-Not implemented (evaluated, not justified yet): SHAP, prediction intervals, SQLite alert history, live IoT. See `docs/ROADMAP.md`.
+v2.0 additions: **Prediction intervals** page (split-conformal, `python scripts/run_intervals.py`; result: they **under-cover** on the test split, 72 % at 5 min and 54-71 % in door periods versus 90 % nominal, so they are experimental and not calibrated) and an optional local SQLite alert history on the replay page (`data/alerts.sqlite`, git-ignored).
+Not implemented, needs resources that are not in this repository: additional datasets and multi-room/site testing (licensed data + new audits), product-specific thermal models (measurements), live IoT (hardware + separate validation), SHAP (not needed for any claim). See `docs/ROADMAP.md`.
 
 ## Known limitations
 One 9-day experiment, one room; about 9 door openings in the test period; door Start/End meaning inferred; thresholds experimental (no universal 8 degC); water-crate sensors are thermal-mass proxies; Forecast Lab and replay use SENSOR07; real Zenodo download from the Cloud is untested.
@@ -69,7 +70,7 @@ Claim-by-claim evidence: `docs/PAPER_EVIDENCE.md`; figures: `reports/figures/pap
 ## Roadmap
 - **v1.0.1** (done): scikit-learn dependency fix, manuscript and method-page text fixes, all-pages test, full suite on real data.
 - **v1.1** (code complete): the eight modules above. Pending: manuscript figures 2-4, release archive, team deployment.
-- **v2.0** (future, NOT started): multi-room/multi-site generalisation, additional datasets with fresh audits, product-specific thermal models with defensible assumptions, time-series prediction intervals, separately validated live IoT, new methods or targets with new experiments and manuscript.
+- **v2.0** (software part done; rest needs new data/hardware): multi-room/multi-site generalisation, additional datasets with fresh audits, product-specific thermal models with defensible assumptions, time-series prediction intervals, separately validated live IoT, new methods or targets with new experiments and manuscript.
 
 Full scope, priorities and next-session instructions: `docs/ROADMAP.md`.
 

@@ -10,6 +10,7 @@ st.navigation([
     st.Page("views/replay.py", title="Replay and alerts", default=True),
     st.Page("views/model_results.py", title="Model evaluation: results"),
     st.Page("views/evaluation.py", title="Model evaluation: statistics"),
+    st.Page("views/intervals.py", title="Prediction intervals (v2.0)"),
     st.Page("views/about.py", title="Methodology and limitations"),
     st.Page("views/export.py", title="Export"),
 ]).run()

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0] — session 10
+### Added
+- Split-conformal prediction intervals (experimental) with measured test coverage: `src/coldpulse/uncertainty/conformal.py`, `scripts/run_intervals.py`, `reports/uncertainty/INTERVAL_RESULTS.md`, page "Prediction intervals (v2.0)". Result: under-coverage, reported as a negative finding.
+- Optional local SQLite alert history on the replay page (`src/coldpulse/app/alerts_db.py`); tests `test_uncertainty.py`.
+- v2.0 roadmap with status per direction (`docs/ROADMAP.md`).
+### Not done (needs data or hardware): multi-site datasets, product-specific thermal models, live IoT.
+
 ## [1.1.0] — 2026-12-11/12, session 9 (98 tests pass on real data)
 ### Added
 - Overview with committed key results and local data status; Model evaluation page: MAE and RMSE by horizon, quiet vs disturbance chart (`horizon_metrics` in `app/results.py`).
