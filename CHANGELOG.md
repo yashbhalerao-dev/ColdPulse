@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] — towards 1.0.1 / 1.1 (not complete, full suite not run)
+### Added
+- Pages: Overview, Dataset quality and explorer (CSV/ZIP import), Forecast Lab (door markers, CSV and chart downloads), Export (report ZIP with checksums).
+- `docs/ROADMAP.md` with the v2.0 directions; tests `test_quality.py`, `test_export.py`, `test_lab.py`.
+### Fixed
+- Package version said 0.1.0; now 1.0.0.
+- `docs/PAPER_EVIDENCE.md`: purge gap is 60 min per boundary.
+
 ## [1.0.0] — code complete
 - Paper figures `reports/figures/paper_*.svg` committed; `make_figures.py` output is now byte-identical across runs (no embedded date); test checks committed figures against the tables; `.gitattributes` keeps SVGs LF.
 - `.gitignore`: `data/external/` (local copy of the dataset-cache branch).
