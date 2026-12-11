@@ -6,6 +6,7 @@ st.set_page_config(page_title="ColdPulse", page_icon="❄️", layout="wide")
 st.navigation([
     st.Page("views/overview.py", title="Overview"),
     st.Page("views/data_explorer.py", title="Dataset quality and explorer"),
+    st.Page("views/forecast_lab.py", title="Forecast Lab"),
     st.Page("views/replay.py", title="Historical replay", default=True),
     st.Page("views/model_results.py", title="Model results (v0.4)"),
     st.Page("views/evaluation.py", title="Statistical evaluation (v0.5)"),
