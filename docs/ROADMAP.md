@@ -1,23 +1,17 @@
 # ColdPulse roadmap and handover
 
-## Next session (start here)
-Read `CONTINUATION_LOG.md` (NEXT ACTION), then this file. Session 8 changed only the version strings, README and this file. No tests were run. `CONTINUATION_LOG.md`, `CHANGELOG.md` and `docs/DEPLOYMENT.md` were not updated.
+## Status at commit 128b663 (v1.0.1 and v1.1 NOT complete)
+Added: Overview, Dataset quality and explorer, Export (ZIP report); purge wording fixed in PAPER_EVIDENCE. New tests (2) and page smoke tests passed in an isolated sandbox. Full suite, real data and full app navigation NOT run.
 
-## v1.0.1 - bug fixes
-1. `paper/MANUSCRIPT.md` Table 1: SENSOR04 is "fixed; not used as target or reference".
-2. `paper/MANUSCRIPT.md` section 2: "exchangeability assumptions fail" -> "need care".
-3. `docs/PAPER_EVIDENCE.md`: purge is a 60-min gap per boundary (30 look-back + 30 horizon), not 30.
-4. Run `PYTHONPATH=src pytest` with data; check model loading, forecasts, replay, exports.
-5. Set version 1.0.1 only after 1-4 pass.
-
-## v1.1 - completion
-Existing views: replay, model_results, evaluation, about. Audit them before adding anything.
-- Overview, Dataset Quality (CSV/ZIP import), Historical Explorer, Forecast Lab
-- Replay & Alerts: play/pause/step, risk states, alert history
-- Model Evaluation, Methodology, Export (audit report, CSVs, charts)
-- Error handling, app tests, missing manuscript figures
-
-Optional, only if justified: SHAP, time-series-aware prediction intervals, SQLite alert history, consolidated report.
+## Next session
+Use a full clone with the dataset (see CONTINUATION_LOG section 5).
+1. `PYTHONPATH=src pytest`; run the app; check every page, model loading, replay, downloads.
+2. MANUSCRIPT: SENSOR04 is "fixed; not used as target or reference"; section 2 "fail" -> "need care".
+3. Forecast Lab (multi-horizon, four model comparison).
+4. Replay & Alerts: audit existing replay; add missing play/pause/step, risk states, alert history.
+5. Explorer door markers; forecast/evaluation CSV and chart exports; missing paper figures.
+6. Check PGRL wording in the manuscript (repo uses "Physics-Guided").
+7. Update CONTINUATION_LOG, CHANGELOG, DEPLOYMENT, README; then set 1.0.1 / 1.1.
 
 ## v2.0 - future, do not start
 | Priority | Direction | Depends on |
