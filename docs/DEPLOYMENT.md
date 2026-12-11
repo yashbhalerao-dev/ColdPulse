@@ -1,5 +1,7 @@
 # Deployment (Streamlit Community Cloud)
 
+**Status (2026-12-11, session 7): NOT deployed, on purpose.** The user asked to finish and validate development locally first; deployment comes later. See `CONTINUATION_LOG.md` (NEXT ACTION) for what must be accepted before deploying: text fixes, full test run, missing paper figures, release archive.
+
 Not yet tried on the Cloud.
 
 1. Sign in with your own GitHub account and create an app from `yashbhalerao-dev/ColdPulse`.
@@ -8,6 +10,8 @@ Not yet tried on the Cloud.
 4. Open the replay page and press **Download dataset from Zenodo**. The first model training takes about 2 minutes. If the server restarts, press the button again.
 
 Measured locally (session 6, real data, Linux, Python 3.13): replay page with model training peaks at about 410 MB RAM and takes about 120 s; `streamlit run` in headless mode answers `/_stcore/health` with `ok`.
+
+Session 7 note: the package `__version__` is still `0.1.0` (to be set to `1.0.0` before the release tag); the manuscript lives in `paper/` and is not part of the app. The app reads only committed result files (`src/coldpulse/app/results.py`), so the new `reports/models/RMSE_RESULTS.md` does not change any app page.
 
 Local fallback for the demo (PowerShell):
 ```powershell
