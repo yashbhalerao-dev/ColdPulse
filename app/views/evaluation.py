@@ -4,7 +4,7 @@ import streamlit as st
 
 from coldpulse.app.results import EVAL_REPORT, find, load_report, parse_ci
 
-st.title("Statistical evaluation (v0.5)")
+st.title("Model evaluation: statistics (v0.5)")
 st.caption(f"Source: `{EVAL_REPORT.as_posix()}`, written by `python scripts/run_v05.py` from the v0.4 predictions (test split). "
            "Numbers are shown as committed, not recomputed.")
 try:

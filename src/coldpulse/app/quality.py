@@ -58,3 +58,11 @@ def summarise(sensors: dict) -> pd.DataFrame:
 def minute_series(df: pd.DataFrame) -> pd.Series:
     """1-minute means for plotting; empty minutes stay NaN."""
     return df.dropna(subset=["timestamp"]).set_index("timestamp")["temperature"].sort_index().resample("1min").mean()
+
+
+def event_summary(events: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(count per action, door-open intervals with duration in minutes). Descriptive only."""
+    counts = events["action"].value_counts().rename_axis("action").reset_index(name="count")
+    doors = events[events["action"].str.lower() == "door opened"][["start", "end"]].reset_index(drop=True)
+    doors["open_min"] = (doors["end"] - doors["start"]).dt.total_seconds() / 60
+    return counts, doors

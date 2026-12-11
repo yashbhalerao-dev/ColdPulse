@@ -31,6 +31,20 @@ except Exception as exc:
     st.stop()
 
 st.dataframe(metrics, hide_index=True)
+with st.expander("All horizons (same test rows per horizon)"):
+    allh = []
+    for h in ctx.pp["horizons_min"]:
+        try:
+            allh.append(compare(ctx.dataset(target, "1min_mean"), preds, h)[1].assign(horizon_min=h))
+        except (KeyError, ValueError):
+            continue
+    if allh:
+        allh = pd.concat(allh, ignore_index=True)
+        metric = st.radio("Metric", ["MAE", "RMSE"], horizontal=True)
+        st.altair_chart(alt.Chart(allh).mark_line(point=True).encode(
+            x=alt.X("horizon_min:Q", title="Horizon (min)"), y=alt.Y(f"{metric}:Q", title=f"{metric} (°C)"), color="model:N"))
+        st.dataframe(allh.pivot(index="horizon_min", columns="model", values=metric), width="stretch")
+        st.download_button("All-horizon evaluation CSV", allh.to_csv(index=False), f"evaluation_{target}_all.csv", "text/csv")
 days = sorted(set(series.index.date))
 day = st.selectbox("Day", days)
 view = series[series.index.date == day]

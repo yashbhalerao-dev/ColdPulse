@@ -1,9 +1,11 @@
 """Committed v0.4 model results. Every number comes from reports/models/MODEL_RESULTS.md; nothing is recomputed."""
 import streamlit as st
 
-from coldpulse.app.results import MODEL_REPORT, find, load_report, long_test_mae
+import altair as alt
 
-st.title("Model results (v0.4)")
+from coldpulse.app.results import MODEL_REPORT, RMSE_REPORT, find, horizon_metrics, load_report, long_test_mae
+
+st.title("Model evaluation: results (v0.4)")
 st.caption(f"Source: `{MODEL_REPORT.as_posix()}`, written by `python scripts/run_v04.py` on the real dataset. "
            "MAE in °C, test split (used only for this report), resolution 1-min mean. Numbers are shown as committed, not recomputed.")
 try:
@@ -34,6 +36,37 @@ st.dataframe(wide.assign(n_rows=n).style.format(precision=3).highlight_min(axis=
              width="stretch")
 st.caption("Every model in a row is scored on the same origins (`n_rows`). Green = lowest MAE in that row. "
            "Only horizons 5, 15 and 30 min are in the committed test tables.")
+
+st.subheader(f"MAE and RMSE at every horizon — {target}")
+try:
+    hm = horizon_metrics(load_report(RMSE_REPORT))
+except (FileNotFoundError, KeyError) as err:
+    st.info(str(err))
+else:
+    m1, m2 = st.columns(2)
+    metric = m1.radio("Metric", ["MAE", "RMSE"], horizontal=True)
+    rows = m2.radio("Rows", ["all", "disturbance"], horizontal=True, key="hm_rows",
+                    help="disturbance = door-open or up to 15 min after closing")
+    hsub = hm[(hm["target"] == target) & (hm["rows"] == rows) & (hm["metric"] == metric)]
+    st.altair_chart(alt.Chart(hsub).mark_line(point=True).encode(
+        x=alt.X("horizon_min:Q", title="Forecast horizon (min)"), y=alt.Y("value:Q", title=f"{metric} (°C)"),
+        color=alt.Color("model:N", title="Model"), tooltip=["model", "horizon_min", "value", "n"]))
+    st.dataframe(hsub.pivot(index="horizon_min", columns="model", values="value")[hsub["model"].unique()]
+                 .assign(n_rows=hsub.drop_duplicates("horizon_min").set_index("horizon_min")["n"]),
+                 width="stretch")
+    st.caption(f"Source: `{RMSE_REPORT.as_posix()}` (test split, horizons 5-30 min, written by `scripts/make_paper_tables.py`).")
+
+st.subheader(f"Stable (quiet) vs disturbance rows — {target}")
+phase = long[(long["target"] == target) & long["slice"].isin(["quiet", "disturbance"])]
+if phase.empty:
+    st.info("No quiet/disturbance slices for this sensor in the committed report.")
+else:
+    h = st.selectbox("Horizon (min)", sorted(phase["horizon_min"].unique()), key="phase_h")
+    ph = phase[phase["horizon_min"] == h]
+    st.altair_chart(alt.Chart(ph).mark_bar().encode(
+        x=alt.X("model:N", title=None), xOffset="slice:N", y=alt.Y("mae:Q", title="Test MAE (°C)"),
+        color=alt.Color("slice:N", title="Rows"), tooltip=["model", "slice", "mae", "n"]))
+    st.caption("Disturbance rows have far fewer origins (see `n`) and come from about 9 door openings, so they are descriptive.")
 
 st.subheader("Model selection (validation split, mean MAE over 5, 10, 15, 20, 30 min)")
 st.dataframe(find(tables, "Validation split").set_index("target").style.format(precision=3), width="stretch")

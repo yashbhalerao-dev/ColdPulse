@@ -25,7 +25,7 @@ except Exception as exc:  # show the reason instead of a traceback
     st.error(f"Could not read the data: {exc}")
     st.stop()
 
-quality, explore = st.tabs(["Quality", "Explorer"])
+quality, explore, events_tab = st.tabs(["Quality", "Explorer", "Events"])
 with quality:
     table = summarise(sensors)
     st.dataframe(table, hide_index=True)
@@ -62,3 +62,24 @@ with explore:
                         st.caption(f"Door markers unavailable: {exc}")
                 st.altair_chart(chart)
                 st.download_button("Download shown series", view.to_csv(), "series_1min.csv", "text/csv")
+with events_tab:
+    st.caption("Experiment action log (door openings, product moves). Door Start/End meaning is inferred from the log; "
+               "a door opening is a disturbance, not an excursion.")
+    try:
+        from coldpulse.app.quality import event_summary
+        from coldpulse.experiments.common import load_context
+
+        counts, doors = event_summary(load_context().events)
+    except Exception as exc:
+        st.info(f"Action log unavailable: {exc}")
+    else:
+        a, b, c = st.columns(3)
+        a.metric("Door openings", len(doors))
+        b.metric("Median logged open interval", f"{doors['open_min'].median():.1f} min" if len(doors) else "—")
+        c.metric("Days with openings", doors["start"].dt.date.nunique() if len(doors) else 0)
+        st.dataframe(counts, hide_index=True)
+        if len(doors):
+            per_day = doors.groupby(doors["start"].dt.date).size().rename("door_openings")
+            st.bar_chart(per_day, x_label="Day", y_label="Door openings")
+            st.dataframe(doors, hide_index=True)
+            st.download_button("Download door events CSV", doors.to_csv(index=False), "door_events.csv", "text/csv")

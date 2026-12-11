@@ -7,9 +7,9 @@ st.navigation([
     st.Page("views/overview.py", title="Overview"),
     st.Page("views/data_explorer.py", title="Dataset quality and explorer"),
     st.Page("views/forecast_lab.py", title="Forecast Lab"),
-    st.Page("views/replay.py", title="Historical replay", default=True),
-    st.Page("views/model_results.py", title="Model results (v0.4)"),
-    st.Page("views/evaluation.py", title="Statistical evaluation (v0.5)"),
-    st.Page("views/about.py", title="Method and limitations"),
+    st.Page("views/replay.py", title="Replay and alerts", default=True),
+    st.Page("views/model_results.py", title="Model evaluation: results"),
+    st.Page("views/evaluation.py", title="Model evaluation: statistics"),
+    st.Page("views/about.py", title="Methodology and limitations"),
     st.Page("views/export.py", title="Export"),
 ]).run()

@@ -13,7 +13,7 @@ from coldpulse.data.download import download_dataset
 TARGET = "SENSOR07"
 THRESHOLDS = [2, 4, 6, 8, 10]
 
-st.title("ColdPulse — historical replay")
+st.title("Replay and alerts")
 st.warning("Historical replay of a public dataset (Zenodo 10.5281/zenodo.15130001), **not live monitoring**. "
            "Thresholds are experimental settings, not safety limits. A door opening is a disturbance, not an excursion.")
 
@@ -29,7 +29,7 @@ if status["missing"]:
             st.error(f"Download failed: {err}")
         else:
             st.rerun()
-    st.info("The **Model results** and **Statistical evaluation** pages work without the dataset.")
+    st.info("The **Overview**, **Model evaluation** and **Methodology** pages work without the dataset.")
     st.stop()
 
 try:

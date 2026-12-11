@@ -84,3 +84,23 @@ def long_test_mae(tables: list[Table]) -> pd.DataFrame:
 def parse_ci(ci: str) -> tuple[float, float]:
     lo, hi = ci.strip().strip("[]").split(",")
     return float(lo), float(hi)
+
+
+RMSE_REPORT = Path("reports/models/RMSE_RESULTS.md")
+
+
+def horizon_metrics(tables: list[Table]) -> pd.DataFrame:
+    """Long table from RMSE_RESULTS.md: target, rows ('all' or 'disturbance'), metric, horizon_min, n, model, value."""
+    parts = []
+    for t in tables:
+        head = [p.strip() for p in t.heading.split(",")]
+        if len(head) < 3 or head[-1] not in ("MAE", "RMSE"):
+            continue
+        wide = t.df.copy()
+        wide.insert(0, "target", head[0].split(" ")[0])
+        wide.insert(1, "rows", "disturbance" if "disturbance" in head[-2] else "all")
+        wide.insert(2, "metric", head[-1])
+        parts.append(wide.melt(id_vars=["target", "rows", "metric", "horizon_min", "n"], var_name="model", value_name="value"))
+    if not parts:
+        raise KeyError("No '<sensor> ..., <rows>, MAE|RMSE' tables in the RMSE report")
+    return pd.concat(parts, ignore_index=True)

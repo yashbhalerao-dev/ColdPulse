@@ -37,3 +37,12 @@ def test_committed_reports_are_readable():
     assert long.query("target == 'SENSOR07' and slice == 'all' and horizon_min == 15 and model == 'pgrl_newton'")["mae"].item() == 0.224
     assert {"comparison", "CI95", "mean_diff"} <= set(find(e, "SENSOR07").columns)
     assert len(find(e, "2. Threshold alarms", 1)) > 0 and "phase" in find(e, "5. Error analysis").columns
+
+
+def test_horizon_metrics_reads_committed_rmse_report():
+    from coldpulse.app.results import RMSE_REPORT, horizon_metrics, load_report
+
+    hm = horizon_metrics(load_report(RMSE_REPORT))
+    assert set(hm["metric"]) == {"MAE", "RMSE"} and set(hm["rows"]) == {"all", "disturbance"}
+    row = hm[(hm.target == "SENSOR07") & (hm.rows == "all") & (hm.metric == "MAE") & (hm.horizon_min == 15)]
+    assert row.set_index("model")["value"].to_dict()["pgrl_newton"] == 0.224  # committed number, not recomputed

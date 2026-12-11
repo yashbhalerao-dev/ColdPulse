@@ -4,7 +4,8 @@ import io
 import zipfile
 from pathlib import Path
 
-SOURCES = ("reports", "paper", "docs/PAPER_EVIDENCE.md")
+SOURCES = ("reports", "paper", "docs/PAPER_EVIDENCE.md", "docs/DATASET_AUDIT_REPORT.md", "docs/DATA_QUALITY_REPORT.md",
+           "docs/PHYSICS_MODEL_REPORT.md", "docs/MODEL_REPORT.md", "docs/MODEL_EVALUATION_REPORT.md")
 
 
 def bundle_files(root: Path) -> list[Path]:
