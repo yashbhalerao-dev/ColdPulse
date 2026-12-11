@@ -1,92 +1,121 @@
 # ColdPulse
 
-Research project: 5-30 minute temperature forecasting in a cold-storage room under door-opening disturbances, comparing persistence, Newton-cooling physics, XGBoost and Physics-Guided Residual Learning (PGRL), with a Streamlit historical-replay app.
+Research project: 5-30 minute temperature forecasting in a cold-storage room under door-opening disturbances. It compares persistence, Newton-cooling physics, XGBoost and Physics-Guided Residual Learning (PGRL), and ships a Streamlit app for **historical replay and offline analysis**.
 
 **Team NeuroSquad**: Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | Vishwakarma Institute of Technology (VIT), Pune
 
-> Version 2.0.0 (software scope complete, not deployed; data/hardware-dependent directions documented, not implemented). Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
+> **Version 2.0.0.** Software scope complete and tested (101 tests). Not deployed. Software-only: published historical data and replay, **not** live IoT monitoring, and **not** a food-safety or pharmaceutical validation system.
 
-## Run the app (Windows PowerShell, Python 3.11 or newer)
+## Status
+| Area | Status |
+|---|---|
+| Audit, preprocessing, physics, models, evaluation (v0.1-v0.5) | done, re-run and matched cell by cell |
+| Streamlit app, 9 pages (v0.6-v1.1) | done |
+| Bug-fix release (v1.0.1), all modules (v1.1) | done |
+| v2.0: prediction intervals (experimental), local SQLite alert history | done; intervals **under-cover** (see below) |
+| Paper figures: architecture (Fig. 1) and three result figures | committed |
+| Paper figures 2-4, manuscript finishing, release archive | pending |
+| Streamlit Cloud deployment | pending, needs the team's login |
+| v2.0 directions needing new data or hardware | documented in `docs/ROADMAP.md`, not implemented |
+
+Details and next-session instructions: `PROJECT_STATUS.md`, `CONTINUATION_LOG.md`, `docs/ROADMAP.md`.
+
+## Quick start (Windows PowerShell, Python 3.11 or newer)
 ```powershell
 git clone https://github.com/yashbhalerao-dev/ColdPulse.git
 cd ColdPulse
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python scripts/download_dataset.py
-streamlit run app/streamlit_app.py
+python scripts/export_preds.py SENSOR07      # once; needed by Forecast Lab and Prediction intervals
+python -m streamlit run app/streamlit_app.py
 ```
-The first replay trains the models, which takes a few minutes. The Forecast Lab needs `python scripts/export_preds.py SENSOR07` once.
-Always use the same Python for pip and streamlit (`python -m pip install -r requirements.txt`, `python -m streamlit run app/streamlit_app.py`). `scikit-learn` is required by XGBoost's sklearn API.
+- Use `python -m pip` and `python -m streamlit` so both use the same Python. `scikit-learn` is required by XGBoost's sklearn API; install **scikit-learn**, not `sklearn`.
+- The first replay trains the models (about 2 minutes, about 400 MB RAM).
+- Tests: `$env:PYTHONPATH="src"; pytest` (Linux/macOS: `PYTHONPATH=src pytest`). Real-data tests are skipped when the dataset is missing.
 
-Tests: `PYTHONPATH=src pytest` (PowerShell: `$env:PYTHONPATH="src"; pytest`). 98 tests; real-data tests are skipped without the dataset.
+## Method
+Newton's law of cooling gives a physical base forecast; XGBoost predicts the base's error (PGRL). Baselines: persistence, XGBoost on the level (`xgb_direct`), XGBoost on the change from persistence (`xgb_delta`), Newton and door-forced physics.
+- Targets: SENSOR07 (primary), SENSOR08 (comparison), SENSOR02 (movable water crate: a thermal-mass proxy, not a product-core reading). Horizons 5, 10, 15, 20, 30 min.
+- Right-labelled 1-min means; a minute with under 75 % of its readings is missing, never imputed. Causal features only.
+- Chronological 60/20/20 split, no random split. An origin is kept only if its 30-min look-back and 30-min horizon lie inside its split (60-min gap at each boundary). Parameters on train, model choice on validation, test used for reporting.
+- Evaluation on identical rows: MAE and RMSE by horizon, quiet vs door-disturbance rows, paired block bootstrap, rolling origin, sensitivity to door-time errors, threshold alarms (thresholds are experimental, there is no universal 8 °C limit).
+- The v1.1 brief wrote "Physics-Grounded"; the manuscript and literature use **Physics-Guided**, which this repo keeps.
 
-## Architecture and models
-Newton's law of cooling gives a physical base forecast; XGBoost predicts the base's error (PGRL = Physics-Guided Residual Learning; the v1.1 brief wrote "Physics-Grounded", the manuscript and literature use "Physics-Guided"). Baselines: persistence, XGBoost on the level, XGBoost on the change from persistence. Features are causal; splits are chronological 60/20/20 with a 60-min gap at each boundary; model choice uses validation only.
-
-## App pages (v1.1)
+## App pages
 | Page | Content |
 |---|---|
-| Overview | dataset, targets, models, local data status, key committed MAE results |
-| Dataset quality and explorer | CSV/ZIP import, sensor inventory, missingness, gaps, outlier flags, interactive plots with door markers, event analysis |
-| Forecast Lab | Persistence, Newton, XGBoost, PGRL on the test split, per-horizon MAE/RMSE, door markers, CSV/chart downloads |
-| Replay and alerts | causal replay, play/pause/step, forecast-based risk state, alert history CSV |
-| Model evaluation: results / statistics | MAE and RMSE by horizon, quiet vs disturbance, ablations, bootstrap, alarms, rolling origin |
+| Overview | dataset, targets, models, local data status, key committed results |
+| Dataset quality and explorer | CSV/ZIP import, sensor inventory, missingness, gaps, outlier flags, interactive plots with door markers, Events tab |
+| Forecast Lab | Persistence, Newton, XGBoost, PGRL on the test split; per-horizon MAE/RMSE; door markers; CSV/chart downloads |
+| Replay and alerts | causal replay, play/pause/step, forecast risk state, alert history CSV, optional local SQLite history (`data/alerts.sqlite`, git-ignored) |
+| Model evaluation: results | MAE/RMSE by horizon, quiet vs disturbance, selection, ablations, resolution |
+| Model evaluation: statistics | bootstrap, alarms, rolling origin, sensitivity, door phase |
+| Prediction intervals (v2.0) | experimental split-conformal intervals with measured coverage |
 | Methodology and limitations | method, attribution, limits |
-| Export | ZIP of committed reports, figures, manuscript draft and SHA-256 checksums |
+| Export | ZIP of committed reports, figures, manuscript draft with SHA-256 checksums |
 
-v2.0 additions: **Prediction intervals** page (split-conformal, `python scripts/run_intervals.py`; result: they **under-cover** on the test split, 72 % at 5 min and 54-71 % in door periods versus 90 % nominal, so they are experimental and not calibrated) and an optional local SQLite alert history on the replay page (`data/alerts.sqlite`, git-ignored).
-Not implemented, needs resources that are not in this repository: additional datasets and multi-room/site testing (licensed data + new audits), product-specific thermal models (measurements), live IoT (hardware + separate validation), SHAP (not needed for any claim). See `docs/ROADMAP.md`.
+## What the evidence supports (one 9-day experiment)
+- `xgb_delta` and `pgrl_newton` beat persistence at 15 min (SENSOR07 and SENSOR08, all rows; block-bootstrap interval excludes 0). SENSOR07 MAE: 0.271 (persistence), 0.228 (`xgb_delta`), 0.224 (`pgrl_newton`).
+- At 30 min over all rows no improvement is established.
+- The physical prior gives **no consistent benefit** over a residual model without it; on SENSOR08 at 30 min PGRL is worse than `xgb_delta`.
+- Prediction intervals (v2.0, SENSOR07, `pgrl_newton`, nominal 90 %): split-conformal intervals calibrated on validation **under-cover** on test: 72 % at 5 min, 87 % at 15 min, 83 % at 30 min, and 54-71 % in door-disturbance rows. They are not calibrated and must not be used as safety margins.
+- No claim of generalisation to other rooms, products or sites.
 
-## Known limitations
-One 9-day experiment, one room; about 9 door openings in the test period; door Start/End meaning inferred; thresholds experimental (no universal 8 degC); water-crate sensors are thermal-mass proxies; Forecast Lab and replay use SENSOR07; real Zenodo download from the Cloud is untested.
+Claim-by-claim evidence: `docs/PAPER_EVIDENCE.md`. Results: `reports/models/`, `reports/evaluation/`, `reports/uncertainty/`, figures `reports/figures/paper_*.svg`.
 
 ## Reproduce the results
 ```powershell
+$env:PYTHONPATH = "src"
 pytest
 python scripts/run_audit.py
 python scripts/run_v02.py
 python scripts/run_v03.py
 python scripts/run_v04.py
-python scripts/export_preds.py        # per-row predictions needed by v0.5
+python scripts/export_preds.py
 foreach ($p in "bootstrap","alarms","rolling","sensitivity","phase") { python scripts/run_v05.py --part $p }
-python scripts/make_figures.py         # paper figures (SVG) from the committed tables only
+python scripts/make_paper_tables.py     # MAE and RMSE tables
+python scripts/make_figures.py          # paper figures (SVG) from the committed tables only
+python scripts/run_intervals.py         # v2.0 interval experiment
 ```
-To check a re-run against the committed numbers without overwriting them:
+Check a re-run against the committed numbers without overwriting them:
 ```powershell
 python scripts/run_v04.py --targets SENSOR07 --out-dir regen/models --model-dir regen/m
 python scripts/check_reproduction.py regen/models/MODEL_RESULTS.md reports/models/MODEL_RESULTS.md
 ```
 
-## What the evidence supports (one 9-day experiment)
-- `xgb_delta` and `pgrl_newton` beat persistence at 15 minutes (SENSOR07 and SENSOR08, all rows; block-bootstrap interval excludes 0).
-- At 30 minutes over all rows the improvement is not established.
-- The physical prior gives no consistent benefit over a residual model without it.
-- No claim of generalisation to other rooms. Temperature thresholds are experimental, not safety limits.
-
-Claim-by-claim evidence: `docs/PAPER_EVIDENCE.md`; figures: `reports/figures/paper_*.svg`. Details: `reports/evaluation/EVALUATION_RESULTS.md`, `docs/MODEL_EVALUATION_REPORT.md`, `docs/RESEARCH_GAP.md`.
+## Known limitations
+- One 9-day experiment, one cold room, about 9 door openings in the test period (6-7 independent blocks): results are small-sample.
+- Door Start/End meaning is inferred from the action log; a real system needs a door signal.
+- Thresholds are experimental settings. Water-crate sensors are thermal-mass proxies.
+- Replay and Forecast Lab use SENSOR07; the app is a historical replay, not live monitoring.
+- The Streamlit Cloud deployment and the in-app Zenodo download on the Cloud are untested.
+- Play/pause on the replay page is tested through its step logic, not by browser clicks.
 
 ## Roadmap
-- **v1.0.1** (done): scikit-learn dependency fix, manuscript and method-page text fixes, all-pages test, full suite on real data.
-- **v1.1** (code complete): the eight modules above. Pending: manuscript figures 2-4, release archive, team deployment.
-- **v2.0** (software part done; rest needs new data/hardware): multi-room/multi-site generalisation, additional datasets with fresh audits, product-specific thermal models with defensible assumptions, time-series prediction intervals, separately validated live IoT, new methods or targets with new experiments and manuscript.
+- **v1.x (done):** bug fixes, eight product modules, reproducibility, documentation.
+- **v2.0 (software part done):** prediction intervals (experimental, under-cover), SQLite alert history.
+- **Future, needs resources not in this repo:** additional datasets and multi-room/site generalisation (licensed data, fresh audits), product-specific thermal models (measurements), adaptive/blocked conformal intervals on longer series, separately validated live IoT, new methods or targets with new experiments and manuscript. These are directions, not promises.
+- **Pending housekeeping:** paper figures 2-4, manuscript finishing (author block, reference re-verification, venue template), release archive, team Streamlit deployment.
 
-Full scope, priorities and next-session instructions: `docs/ROADMAP.md`.
+Full priorities and dependencies: `docs/ROADMAP.md`.
 
 ## Layout
 ```
-app/            Streamlit pages
+app/            Streamlit entry point and pages (app/views)
 configs/        dataset, audit and preprocessing settings
-docs/           reports, research notes, technical decisions
-reports/        committed result summaries
-scripts/        download, pipeline and export scripts
-src/coldpulse/  package
+docs/           reports, research notes, technical decisions, roadmap, deployment
+paper/          manuscript draft, references, figures
+reports/        committed result summaries and figures
+scripts/        download, pipeline, export and experiment scripts
+src/coldpulse/  package (data, preprocess, physics, models, evaluation, uncertainty, app helpers)
 tests/          pytest suite
 ```
 
 ## Dataset (not stored on `main`)
-Henrichs, E., Stoll, F., Krupitzer, C. (2025). *Temperature and Humidity Time Series of Cold Storage Room Monitoring.* Zenodo. https://doi.org/10.5281/zenodo.15130001, **CC BY 4.0**. Related paper DOI 10.1109/ACSOS-C66519.2025.00033.
+Henrichs, E., Stoll, F., Krupitzer, C. (2025). *Temperature and Humidity Time Series of Cold Storage Room Monitoring.* Zenodo. https://doi.org/10.5281/zenodo.15130001, **CC BY 4.0**. Related paper DOI 10.1109/ACSOS-C66519.2025.00033. The raw data stays on branch `dataset-cache` and is never modified.
 
 ## Licence
 Original code: MIT (see `LICENSE`). The dataset keeps its own licence and attribution.
