@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased] — towards 1.0.1 / 1.1 (not complete, full suite not run)
+## [1.1.0] — 2026-12-11/12, session 9 (98 tests pass on real data)
+### Added
+- Overview with committed key results and local data status; Model evaluation page: MAE and RMSE by horizon, quiet vs disturbance chart (`horizon_metrics` in `app/results.py`).
+- Events tab (door count, logged intervals, per-day chart, CSV); Forecast Lab all-horizon MAE/RMSE chart, table and CSV; wider Export ZIP (audit, quality, physics, model reports).
+- Navigation names follow the brief (Replay and alerts, Model evaluation, Methodology).
+- Tests: `test_dependencies.py`, `test_app_pages.py` (all 8 pages), horizon metrics, event summary.
+### Fixed (v1.0.1)
+- `scikit-learn` missing from `requirements.txt`/`pyproject.toml`: the replay page showed "sklearn needs to be installed".
+- Manuscript: SENSOR04 role, wording of reference [9]; method page purge wording (60-min boundary gap).
+### Earlier in this cycle (sessions 8)
 ### Added
 - Pages: Overview, Dataset quality and explorer (CSV/ZIP import), Forecast Lab (door markers, CSV and chart downloads), Export (report ZIP with checksums).
 - `docs/ROADMAP.md` with the v2.0 directions; tests `test_quality.py`, `test_export.py`, `test_lab.py`.

@@ -1,17 +1,27 @@
 # ColdPulse roadmap and handover
 
-## Status at commit 128b663 (v1.0.1 and v1.1 NOT complete)
-Added: Overview, Dataset quality and explorer, Export (ZIP report); purge wording fixed in PAPER_EVIDENCE. New tests (2) and page smoke tests passed in an isolated sandbox. Full suite, real data and full app navigation NOT run.
+## Status (v1.1.0, session 9)
+v1.0.1 done and v1.1 code complete. Full suite: 98 tests pass on real data (about 3 min). All 8 pages render on real data (AppTest) and Forecast Lab numbers equal the committed MAE/RMSE tables. Not deployed (user instruction).
+
+| Brief module | Page / code | Status |
+|---|---|---|
+| Overview | `app/views/overview.py` | done |
+| Dataset Quality | `data_explorer.py` Quality tab, `app/quality.py` | done |
+| Historical Explorer | Explorer + Events tabs, door markers | done |
+| Forecast Lab | `forecast_lab.py`, `app/lab.py` (needs `export_preds.py`) | done |
+| Replay & Alerts | `replay.py`: play/pause/step, forecast risk, session alert history | done; click-level play/pause not browser-tested |
+| Model Evaluation | `model_results.py`, `evaluation.py` | done |
+| Methodology | `about.py` | done |
+| Export | `export.py`, `app/export.py` | done |
+
+Optional items: SHAP, prediction intervals, SQLite alert history, consolidated report. The report ZIP exists; the rest were NOT added: no new experiments, and intervals would need coverage evaluation (v2.0 item 2).
 
 ## Next session
-Use a full clone with the dataset (see CONTINUATION_LOG section 5).
-1. `PYTHONPATH=src pytest`; run the app; check every page, model loading, replay, downloads.
-2. MANUSCRIPT: SENSOR04 is "fixed; not used as target or reference"; section 2 "fail" -> "need care".
-3. Forecast Lab (multi-horizon, four model comparison).
-4. Replay & Alerts: audit existing replay; add missing play/pause/step, risk states, alert history.
-5. Explorer door markers; forecast/evaluation CSV and chart exports; missing paper figures.
-6. Check PGRL wording in the manuscript (repo uses "Physics-Guided").
-7. Update CONTINUATION_LOG, CHANGELOG, DEPLOYMENT, README; then set 1.0.1 / 1.1.
+1. Missing paper figures 2-4 (sensor layout, target timeline with doors, predicted vs actual) from saved outputs, with a test like `tests/test_scripts.py`.
+2. Manuscript finishing: author block, re-verify references [2], [3], [4], [9], template, similarity check.
+3. Release archive and tag (CONTINUATION_LOG session 7 item 5).
+4. Team: Streamlit Cloud deployment after acceptance; then mark v0.8 done.
+5. Only fix reported bugs; do not start v2.0.
 
 ## v2.0 - future, do not start
 | Priority | Direction | Depends on |

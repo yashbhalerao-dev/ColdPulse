@@ -1,13 +1,27 @@
 # ColdPulse — Continuation Log (master handover)
 
-Last updated: 2026-12-11, session 8 (GitHub connector only): version set to 1.0.0; Overview, Dataset quality/explorer, Forecast Lab and Export pages added. **v1.0.1 and v1.1 are NOT complete**; full test suite not run. Streamlit Cloud deployment is deliberately still NOT done (user instruction). Do not start v2.0.
+Last updated: 2026-12-12, session 9: **v1.0.1 done, v1.1.0 code complete**; 98 tests pass on real data; all pages checked on real data. Streamlit Cloud deployment is deliberately still NOT done (user instruction). Do not start v2.0.
 
 ## 0. Shared-session protocol (two Claude accounts work on this repo)
 1. Before any change: `list_commits` on `main`, then read this file and `PROJECT_STATUS.md`. Never overwrite or redo the other session's work; re-read a file right before replacing it.
 2. After EVERY meaningful step: push code together with this log (progress, files, tests, errors, decisions, next action). Nothing important stays only in chat or the sandbox.
 3. Before stopping or near a usage limit: push all working changes and update both documents.
 
-## NEXT ACTION (updated in session 8; do in this order)
+## NEXT ACTION (session 9; the older lists below are mostly done)
+1. Paper figures 2-4 and manuscript finishing (author block, verify refs [2],[3],[4],[9], venue template); release archive + tag `v1.0`/`v1.1`.
+2. Team: Streamlit Cloud deployment per `docs/DEPLOYMENT.md` only after acceptance; real Zenodo download from the Cloud is untested.
+3. Bug fixes only. Do not start v2.0 (`docs/ROADMAP.md`).
+4. Open question for the user: Replay play/pause was only tested through step logic, not by clicking in a browser.
+
+## Session 9 (2026-12-11/12) — done
+- User error "sklearn needs to be installed": `scikit-learn` was undeclared (`54ce175`). Tell users `python -m pip install -r requirements.txt`; `pip install sklearn` is the wrong package.
+- `d493ffb`: manuscript SENSOR04/[9] fixes, method-page purge wording, `tests/test_app_pages.py`.
+- `eccfcb2`: Overview, Model evaluation (MAE/RMSE by horizon, quiet vs disturbance), Events tab, Forecast Lab all horizons, wider Export, nav names, tests.
+- This commit: version 1.1.0, README (architecture, pages, limits, roadmap), ROADMAP, CHANGELOG, DEPLOYMENT, PROJECT_STATUS.
+- Verification: full suite 98 passed (real data, `export_preds.py SENSOR07` run first; about 3 min). Forecast Lab RMSE/MAE equal `reports/models/RMSE_RESULTS.md` (e.g. 30 min RMSE persistence 0.609, PGRL 0.585).
+- Decisions: PGRL stays "Physics-Guided" (manuscript, literature, repo) although the v1.1 brief wrote "Physics-Grounded". SHAP, prediction intervals and SQLite alert history NOT added (no justification/validation yet; no new experiments). Event "open interval" durations (median 15 min, 1-30) are logged Start/End, meaning inferred.
+
+## NEXT ACTION (session 8)
 1. Full clone with data (section 5): `PYTHONPATH=src pytest`, run the app, open every page (existing app tests have not run against the new navigation). Check Forecast Lab after `python scripts/export_preds.py SENSOR07` and compare its numbers with `reports/`.
 2. `paper/MANUSCRIPT.md`: Table 1 SENSOR04 -> "fixed; not used as target or reference"; section 2 "exchangeability assumptions fail" -> "need care".
 3. Replay & Alerts: audit `app/views/replay.py`; add what is missing (play/pause/step, forecast-based risk states, alert history).

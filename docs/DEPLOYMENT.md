@@ -1,6 +1,6 @@
 # Deployment (Streamlit Community Cloud)
 
-**Status (2026-12-11, session 7): NOT deployed, on purpose.** The user asked to finish and validate development locally first; deployment comes later. See `CONTINUATION_LOG.md` (NEXT ACTION) for what must be accepted before deploying: text fixes, full test run, missing paper figures, release archive.
+**Status (2026-12-12, session 9): NOT deployed, on purpose; v1.1.0 code complete.** `requirements.txt` now includes scikit-learn (without it the replay page fails with "sklearn needs to be installed"). Earlier note:  The user asked to finish and validate development locally first; deployment comes later. See `CONTINUATION_LOG.md` (NEXT ACTION) for what must be accepted before deploying: text fixes, full test run, missing paper figures, release archive.
 
 Not yet tried on the Cloud.
 

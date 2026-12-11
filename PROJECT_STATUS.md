@@ -1,10 +1,11 @@
 # Project Status
 
-**ColdPulse — v1.0 code complete. Overall: about 97 %.** Only the Streamlit Cloud deployment (team login) is left.
+**ColdPulse v1.1.0 — code complete, tested, NOT deployed. Overall: about 98 %.**
 
-| v0.1 audit | v0.2 preprocessing | v0.3 physics | v0.4 models | v0.5 evaluation | v0.6 app | v0.7 testing | v0.8 deployment | v0.9 release |
-|---|---|---|---|---|---|---|---|---|
-| done | done | done | done | done | done | done | prepared, not deployed | done |
+| v0.1 audit | v0.2 preprocessing | v0.3 physics | v0.4 models | v0.5 evaluation | v0.6 app | v0.7 testing | v0.8 deployment | v0.9 release | v1.0.1 fixes | v1.1 modules |
+|---|---|---|---|---|---|---|---|---|---|---|
+| done | done | done | done | done | done | done | prepared, not deployed (by instruction) | done | done | done |
 
-Last verified (session 6): 88 tests pass with the real dataset; paper figures committed and checked by a test; app health check `ok`, replay peak RAM about 410 MB; v0.4 SENSOR07 and all v0.5 tables re-run and matched cell by cell. Claims: `docs/PAPER_EVIDENCE.md`. Checklist: `docs/RELEASE_CHECKLIST.md`.
-Details, latest commit and next action: `CONTINUATION_LOG.md`.
+Last verified (session 9): 98 tests pass with the real dataset; all 8 pages render on real data; Forecast Lab equals committed MAE/RMSE tables.
+Left: paper figures 2-4, manuscript finishing, release archive, team deployment. v2.0 not started.
+Claims: `docs/PAPER_EVIDENCE.md`. Roadmap: `docs/ROADMAP.md`. Details and next action: `CONTINUATION_LOG.md`.

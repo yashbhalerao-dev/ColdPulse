@@ -5,7 +5,7 @@ Research project: 5-30 minute temperature forecasting in a cold-storage room und
 **Team NeuroSquad**: Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | Vishwakarma Institute of Technology (VIT), Pune
 
-> Version 1.0.0. Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
+> Version 1.1.0 (code complete, not deployed). Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
 
 ## Run the app (Windows PowerShell, Python 3.11 or newer)
 ```powershell
@@ -17,7 +17,29 @@ pip install -r requirements.txt
 python scripts/download_dataset.py
 streamlit run app/streamlit_app.py
 ```
-The first replay trains the models, which takes a few minutes.
+The first replay trains the models, which takes a few minutes. The Forecast Lab needs `python scripts/export_preds.py SENSOR07` once.
+Always use the same Python for pip and streamlit (`python -m pip install -r requirements.txt`, `python -m streamlit run app/streamlit_app.py`). `scikit-learn` is required by XGBoost's sklearn API.
+
+Tests: `PYTHONPATH=src pytest` (PowerShell: `$env:PYTHONPATH="src"; pytest`). 98 tests; real-data tests are skipped without the dataset.
+
+## Architecture and models
+Newton's law of cooling gives a physical base forecast; XGBoost predicts the base's error (PGRL = Physics-Guided Residual Learning; the v1.1 brief wrote "Physics-Grounded", the manuscript and literature use "Physics-Guided"). Baselines: persistence, XGBoost on the level, XGBoost on the change from persistence. Features are causal; splits are chronological 60/20/20 with a 60-min gap at each boundary; model choice uses validation only.
+
+## App pages (v1.1)
+| Page | Content |
+|---|---|
+| Overview | dataset, targets, models, local data status, key committed MAE results |
+| Dataset quality and explorer | CSV/ZIP import, sensor inventory, missingness, gaps, outlier flags, interactive plots with door markers, event analysis |
+| Forecast Lab | Persistence, Newton, XGBoost, PGRL on the test split, per-horizon MAE/RMSE, door markers, CSV/chart downloads |
+| Replay and alerts | causal replay, play/pause/step, forecast-based risk state, alert history CSV |
+| Model evaluation: results / statistics | MAE and RMSE by horizon, quiet vs disturbance, ablations, bootstrap, alarms, rolling origin |
+| Methodology and limitations | method, attribution, limits |
+| Export | ZIP of committed reports, figures, manuscript draft and SHA-256 checksums |
+
+Not implemented (evaluated, not justified yet): SHAP, prediction intervals, SQLite alert history, live IoT. See `docs/ROADMAP.md`.
+
+## Known limitations
+One 9-day experiment, one room; about 9 door openings in the test period; door Start/End meaning inferred; thresholds experimental (no universal 8 degC); water-crate sensors are thermal-mass proxies; Forecast Lab and replay use SENSOR07; real Zenodo download from the Cloud is untested.
 
 ## Reproduce the results
 ```powershell
@@ -45,9 +67,9 @@ python scripts/check_reproduction.py regen/models/MODEL_RESULTS.md reports/model
 Claim-by-claim evidence: `docs/PAPER_EVIDENCE.md`; figures: `reports/figures/paper_*.svg`. Details: `reports/evaluation/EVALUATION_RESULTS.md`, `docs/MODEL_EVALUATION_REPORT.md`, `docs/RESEARCH_GAP.md`.
 
 ## Roadmap
-- **v1.0.1** (pending): remaining text fixes, full test run, app workflow checks.
-- **v1.1** (pending): complete the eight modules (Overview, Dataset Quality, Historical Explorer, Forecast Lab, Replay & Alerts, Model Evaluation, Methodology, Export), tests, manuscript figures.
-- **v2.0** (future, not started): multi-room data, new datasets, better thermal models, uncertainty intervals, separately validated IoT.
+- **v1.0.1** (done): scikit-learn dependency fix, manuscript and method-page text fixes, all-pages test, full suite on real data.
+- **v1.1** (code complete): the eight modules above. Pending: manuscript figures 2-4, release archive, team deployment.
+- **v2.0** (future, NOT started): multi-room/multi-site generalisation, additional datasets with fresh audits, product-specific thermal models with defensible assumptions, time-series prediction intervals, separately validated live IoT, new methods or targets with new experiments and manuscript.
 
 Full scope, priorities and next-session instructions: `docs/ROADMAP.md`.
 
