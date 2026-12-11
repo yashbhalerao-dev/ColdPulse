@@ -5,7 +5,7 @@ Research project: 5-30 minute temperature forecasting in a cold-storage room und
 **Team NeuroSquad**: Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | Vishwakarma Institute of Technology (VIT), Pune
 
-> Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
+> Version 1.0.0. Status: see `PROJECT_STATUS.md`. Software-only: published historical data and replay, **not** live IoT monitoring.
 
 ## Run the app (Windows PowerShell, Python 3.11 or newer)
 ```powershell
@@ -43,6 +43,13 @@ python scripts/check_reproduction.py regen/models/MODEL_RESULTS.md reports/model
 - No claim of generalisation to other rooms. Temperature thresholds are experimental, not safety limits.
 
 Claim-by-claim evidence: `docs/PAPER_EVIDENCE.md`; figures: `reports/figures/paper_*.svg`. Details: `reports/evaluation/EVALUATION_RESULTS.md`, `docs/MODEL_EVALUATION_REPORT.md`, `docs/RESEARCH_GAP.md`.
+
+## Roadmap
+- **v1.0.1** (pending): remaining text fixes, full test run, app workflow checks.
+- **v1.1** (pending): complete the eight modules (Overview, Dataset Quality, Historical Explorer, Forecast Lab, Replay & Alerts, Model Evaluation, Methodology, Export), tests, manuscript figures.
+- **v2.0** (future, not started): multi-room data, new datasets, better thermal models, uncertainty intervals, separately validated IoT.
+
+Full scope, priorities and next-session instructions: `docs/ROADMAP.md`.
 
 ## Layout
 ```
