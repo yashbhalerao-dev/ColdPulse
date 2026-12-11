@@ -1,6 +1,13 @@
 """ColdPulse app entry point: `streamlit run app/streamlit_app.py` (run from the repository root)."""
 import streamlit as st
-from theme import inject_theme
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[1]
+for _p in (_ROOT, _ROOT / "src"):  # works locally, in tests and on Streamlit Cloud (only app/ is on the path there)
+    if str(_p) not in _sys.path:
+        _sys.path.insert(0, str(_p))
+from app.theme import inject_theme  # noqa: E402
 
 st.set_page_config(page_title="ColdPulse", page_icon="❄️", layout="wide")
 inject_theme()

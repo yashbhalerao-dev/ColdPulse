@@ -1,7 +1,14 @@
 """Committed v0.5 statistical evaluation. Every number comes from reports/evaluation/EVALUATION_RESULTS.md."""
 import altair as alt
 import streamlit as st
-from app.theme import inject_theme
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[2]
+for _p in (_ROOT, _ROOT / "src"):  # works locally, in tests and on Streamlit Cloud (only app/ is on the path there)
+    if str(_p) not in _sys.path:
+        _sys.path.insert(0, str(_p))
+from app.theme import inject_theme  # noqa: E402
 
 inject_theme()
 

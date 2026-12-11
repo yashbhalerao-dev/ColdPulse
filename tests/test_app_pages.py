@@ -51,3 +51,12 @@ def test_forecast_lab_on_real_data():
     at = AppTest.from_file(str(VIEWS / "forecast_lab.py"), default_timeout=300).run()
     assert not at.exception and not at.error, [e.value for e in at.error]
     assert len(at.dataframe) >= 1
+
+
+def test_theme_import_works_on_streamlit_cloud():
+    """Cloud puts only app/ on sys.path (v2.0.2 bug: 'No module named app'): every page must add the repo root itself."""
+    for f in [ROOT / "app" / "streamlit_app.py", *VIEWS.glob("*.py")]:
+        text = f.read_text(encoding="utf-8")
+        assert "from app.theme import inject_theme" in text, f.name
+        assert text.index("_sys.path.insert") < text.index("from app.theme import"), f.name
+        assert "from theme import" not in text, f.name

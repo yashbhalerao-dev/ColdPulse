@@ -13,6 +13,9 @@ Last updated: 2026-12-12, session 10: v2.0.0 (prediction intervals experiment + 
 3. Bug fixes only. Do not start v2.0 (`docs/ROADMAP.md`).
 4. Open question for the user: Replay play/pause was only tested through step logic, not by clicking in a browser.
 
+## Session 12 (2026-12-12) — Streamlit Cloud deployment fix
+User deployed to Streamlit Cloud (coldpulse.streamlit.app, main file `app/streamlit_app.py`, Cloud Python 3.14). Error `No module named 'app'` came from the sand-theme commit `54be105` (other session): fixed as in CHANGELOG 2.0.2. Cloud has no dataset: Replay shows the download button, other pages use committed reports. Python 3.14 on Cloud: if installing xgboost fails, redeploy with Python 3.12 (Advanced settings). Real in-app Zenodo download on Cloud still untested: user must press the button once and report errors.
+
 ## Session 11 (2026-12-12) — manuscript and figures (no deployment, by instruction)
 - Figures 2-4 via `scripts/make_data_figures.py` (visually checked). Fig. 2 = sensor coverage instead of the layout map (not drawn: positions unverified; authors' sketch not reused).
 - Manuscript draft v1.1: author block from README (order to confirm), Figs 2-4, Table 6 intervals, limitation text, figure status. [9] wording restored: the PMLR abstract says exchangeability "cease[s] to hold" for time series (session 8 had softened it to "need care", which was weaker than the source).

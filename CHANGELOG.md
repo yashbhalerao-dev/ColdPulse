@@ -1,5 +1,8 @@
 # Changelog
 
+## [2.0.2] — session 12 (Streamlit Cloud fix)
+- Fixed `ModuleNotFoundError: No module named 'app'` on Streamlit Cloud after the sand-theme commit `54be105`: views imported `app.theme` but Cloud only puts `app/` on `sys.path`. Every page now adds the repo root and `src/` itself before `from app.theme import inject_theme`; entry point no longer uses a bare `from theme import`. Test `test_theme_import_works_on_streamlit_cloud`; all 9 pages opened without `PYTHONPATH` from another working directory.
+
 ## [2.0.1] — session 11 (manuscript and figures)
 - `scripts/make_data_figures.py`: Figures 2-4 (`reports/figures/paper_fig{2_sensor_coverage,3_target_timeline,4_pred_vs_actual}.svg`), deterministic, checked by test when data is present.
 - `paper/MANUSCRIPT.md` draft v1.1: author block, Figures 2-4, exploratory interval result (Table 6, matches `INTERVAL_RESULTS.md`, tested), limitation on intervals, figure status; [9] wording restored to the source ("cease to hold").
