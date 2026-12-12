@@ -5,7 +5,7 @@ Research project: 5-30 minute temperature forecasting in a cold-storage room und
 **Team NeuroSquad**: Yash Bhalerao, Aarti Jaiswal, Lina Dhande, Vaibhav Khandare
 **Guide:** Prof. Gopal Deshmukh | Vishwakarma Institute of Technology (VIT), Pune
 
-> **Version 2.0.2.** Software scope complete and tested (101 tests). Not deployed. Software-only: published historical data and replay, **not** live IoT monitoring, and **not** a food-safety or pharmaceutical validation system.
+> **Version 2.0.3.** Software scope complete and tested (101 tests). Not deployed. Software-only: published historical data and replay, **not** live IoT monitoring, and **not** a food-safety or pharmaceutical validation system.
 
 ## Status
 | Area | Status |

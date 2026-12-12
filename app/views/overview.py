@@ -40,7 +40,7 @@ c1, c2 = st.columns(2)
 c1.metric("Dataset", "found" if data_ready else "not found")
 c2.metric("Exported predictions", ", ".join(preds) if preds else "none")
 if not data_ready:
-    st.info("Get the data: `python scripts/download_dataset.py` (or the button on the Historical replay page).")
+    st.info("Get the data: `python scripts/download_dataset.py`, or the download button on the Replay and alerts page.")
 if not preds:
     st.info("For the Forecast Lab: `python scripts/export_preds.py SENSOR07`.")
 

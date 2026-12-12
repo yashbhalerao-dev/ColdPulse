@@ -22,6 +22,13 @@ from coldpulse.app.lab import compare  # noqa: E402
 
 st.title("Forecast Lab")
 st.caption("Historical test split only. Predictions come from your local export; committed reports are the reference.")
+from coldpulse.app.dataset_button import dataset_download_button  # noqa: E402
+from coldpulse.app.replay import data_status  # noqa: E402
+
+if data_status("SENSOR07")["missing"]:
+    st.info("The Forecast Lab needs the public dataset on this machine. Download it once:")
+    dataset_download_button("dl_lab")
+    st.stop()
 try:
     from coldpulse.experiments.common import load_context
     from coldpulse.preprocess.events import door_open_intervals
@@ -31,7 +38,8 @@ try:
     horizon = st.selectbox("Horizon (min)", list(ctx.pp["horizons_min"]))
     file = ROOT / "reports" / "models" / "parts" / f"preds_{target}.csv.gz"
     if not file.is_file():
-        st.info(f"Run `python scripts/export_preds.py {target}` first.")
+        st.info(f"No exported predictions for {target}. Run `python scripts/export_preds.py {target}` locally "
+                "(only SENSOR07 is committed to the repository).")
         st.stop()
     preds = pd.read_csv(file, index_col=0, parse_dates=True)
     series, metrics = compare(ctx.dataset(target, "1min_mean"), preds, horizon)

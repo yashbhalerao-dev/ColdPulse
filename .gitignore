@@ -51,3 +51,5 @@ reports/evaluation/*.svg
 # Local dataset cache copied from the dataset-cache branch (never commit to main)
 data/external/
 data/alerts.sqlite
+
+# preds_SENSOR07.csv.gz (4.7 MB) is force-added on purpose so the Forecast Lab works on Streamlit Cloud

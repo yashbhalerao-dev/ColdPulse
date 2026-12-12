@@ -13,6 +13,9 @@ Last updated: 2026-12-12, session 10: v2.0.0 (prediction intervals experiment + 
 3. Bug fixes only. Do not start v2.0 (`docs/ROADMAP.md`).
 4. Open question for the user: Replay play/pause was only tested through step logic, not by clicking in a browser.
 
+## Session 12b: Cloud usability
+Cloud app is live (coldpulse.streamlit.app). Pages needing data now show a download button (shared helper); SENSOR07 predictions committed for the Forecast Lab. If `export_preds.py` is re-run after model changes, re-commit the file with `git add -f`. Open: user must press the download button on Cloud once and report any error (Zenodo download from Cloud untested).
+
 ## Session 12 (2026-12-12) — Streamlit Cloud deployment fix
 User deployed to Streamlit Cloud (coldpulse.streamlit.app, main file `app/streamlit_app.py`, Cloud Python 3.14). Error `No module named 'app'` came from the sand-theme commit `54be105` (other session): fixed as in CHANGELOG 2.0.2. Cloud has no dataset: Replay shows the download button, other pages use committed reports. Python 3.14 on Cloud: if installing xgboost fails, redeploy with Python 3.12 (Advanced settings). Real in-app Zenodo download on Cloud still untested: user must press the button once and report errors.
 

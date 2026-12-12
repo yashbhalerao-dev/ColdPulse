@@ -17,6 +17,7 @@ inject_theme()
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+from coldpulse.app.dataset_button import dataset_download_button  # noqa: E402
 from coldpulse.app.quality import load_folder, load_upload, minute_series, summarise  # noqa: E402
 
 st.title("Dataset quality and explorer")
@@ -29,7 +30,8 @@ try:
     elif raw.is_dir():
         sensors = load_folder(raw)
     else:
-        st.info("Upload a file, or run `python scripts/download_dataset.py`.")
+        st.info("Upload a file, or download the public dataset (Zenodo, CC BY 4.0).")
+        dataset_download_button("dl_explorer")
         st.stop()
 except Exception as exc:  # show the reason instead of a traceback
     st.error(f"Could not read the data: {exc}")

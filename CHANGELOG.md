@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.3] — session 12 (Cloud usability)
+- Shared `dataset_download_button` (`src/coldpulse/app/dataset_button.py`) on Replay, Dataset explorer and Forecast Lab: on Streamlit Cloud (no `data/` folder) these pages now show a download button instead of a red error.
+- `reports/models/parts/preds_SENSOR07.csv.gz` (4.7 MB) committed (force-added, `.gitignore` note) so the Forecast Lab works on Cloud after the dataset download.
+
 ## [2.0.2] — session 12 (Streamlit Cloud fix)
 - Fixed `ModuleNotFoundError: No module named 'app'` on Streamlit Cloud after the sand-theme commit `54be105`: views imported `app.theme` but Cloud only puts `app/` on `sys.path`. Every page now adds the repo root and `src/` itself before `from app.theme import inject_theme`; entry point no longer uses a bare `from theme import`. Test `test_theme_import_works_on_streamlit_cloud`; all 9 pages opened without `PYTHONPATH` from another working directory.
 
